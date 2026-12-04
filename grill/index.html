@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ember &amp; Oak Grill House – Restaurant in Harare (Demo)</title>
+<meta name="description" content="Demo website by Jinhai Group: a fictional grill restaurant in Harare with menu, prices in US$, table booking and WhatsApp orders.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314100c'/%3E%3Cpath d='M32 10c6 10 14 14 14 26a14 14 0 0 1-28 0c0-8 6-10 6-18 4 4 6 8 8 8 0-6-2-10 0-16z' fill='%23e8743b'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#14100c;--bg2:#1d1813;--bg3:#261f18;--card:#221b15;--ember:#e8743b;--ember2:#f4a259;--leaf:#7fa36b;--cream:#f6efe6;--txt:#e9e2d8;--mut:#b3a796;--wa:#25d366;--r:18px}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;color:var(--txt);background:var(--bg);line-height:1.6;overflow-x:hidden}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;color:#fff;line-height:1.12}
+a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
+.wrap{width:min(1180px,92%);margin:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 22px;border-radius:999px;font-weight:600;border:0;cursor:pointer;font-size:15px;transition:transform .25s,box-shadow .25s,background .25s;font-family:inherit}
+.btn:hover{transform:translateY(-2px)}
+.btn-e{background:var(--ember);color:#fff;box-shadow:0 10px 26px rgba(232,116,59,.35)}
+.btn-e:hover{background:#f0823f}
+.btn-g{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.28)}
+.btn-w{background:var(--wa);color:#fff}
+:focus-visible{outline:3px solid var(--ember2);outline-offset:3px}
+.demo{background:#000;color:#ddd;font-size:13px;text-align:center;padding:8px 12px}
+.demo a{color:var(--ember2);font-weight:600;text-decoration:underline}
+header{position:sticky;top:0;z-index:50;background:rgba(20,16,12,.9);backdrop-filter:blur(10px);transition:box-shadow .3s;border-bottom:1px solid rgba(255,255,255,.06)}
+header.shrink{box-shadow:0 8px 24px rgba(0,0,0,.45)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:72px;gap:14px;transition:height .3s}
+header.shrink .nav{height:60px}
+.logo{display:flex;align-items:center;gap:10px;font-family:"Playfair Display";font-weight:800;font-size:20px;color:#fff;white-space:nowrap}
+.logo small{display:block;font-family:Inter;font-weight:500;font-size:10.5px;color:var(--mut);letter-spacing:.14em;text-transform:uppercase}
+.logo .mk{width:40px;height:40px;border-radius:12px;background:var(--ember);display:grid;place-items:center;flex:none}
+.menu{display:flex;gap:2px}
+.menu a{color:#e6ddd1;font-size:14.5px;font-weight:500;padding:8px 12px;position:relative;white-space:nowrap}
+.menu a::after{content:"";position:absolute;left:12px;bottom:3px;height:2px;width:0;background:var(--ember);transition:width .25s}
+.menu a:hover::after{width:calc(100% - 24px)}
+.right{display:flex;align-items:center;gap:10px}
+.lang{display:flex;background:rgba(255,255,255,.08);border-radius:999px;padding:3px}
+.lang button{border:0;background:none;color:#cfc6b9;font-weight:700;font-size:12px;padding:6px 10px;border-radius:999px;cursor:pointer}
+.lang button.on{background:var(--ember);color:#fff}
+.burger{display:none;width:42px;height:42px;border:0;border-radius:12px;background:rgba(255,255,255,.08);cursor:pointer;position:relative}
+.burger span,.burger span::before,.burger span::after{position:absolute;left:11px;width:20px;height:2px;background:#fff;transition:.3s;content:""}
+.burger span{top:20px}.burger span::before{top:-6px;left:0}.burger span::after{top:6px;left:0}
+.burger[aria-expanded=true] span{background:transparent}
+.burger[aria-expanded=true] span::before{top:0;transform:rotate(45deg)}
+.burger[aria-expanded=true] span::after{top:0;transform:rotate(-45deg)}
+.hcta{padding:10px 16px;font-size:14px}
+@media(max-width:1120px) and (min-width:861px){.menu a{padding:8px 8px;font-size:13.5px}.hcta{display:none}}
+@media(max-width:860px){.burger{display:block}.hcta{display:none}
+.menu{position:fixed;left:0;right:0;top:0;padding:90px 6% 26px;flex-direction:column;background:var(--bg);transform:translateY(-110%);visibility:hidden;transition:transform .35s,visibility .35s;z-index:-1;box-shadow:0 20px 40px rgba(0,0,0,.5)}
+.menu.open{transform:none;visibility:visible}.menu a{font-size:17px;padding:13px 4px;border-bottom:1px solid rgba(255,255,255,.07)}}
+/* hero */
+.hero{position:relative;height:min(86vh,720px);min-height:540px;overflow:hidden;background:#000}
+.slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity 1s,visibility 1s}
+.slide.on{opacity:1;visibility:visible}
+.slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.15);transition:transform 7s ease-out}
+.slide.on img{transform:scale(1)}
+.slide::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,8,6,.88) 0%,rgba(10,8,6,.55) 50%,rgba(10,8,6,.15) 100%),linear-gradient(0deg,rgba(10,8,6,.7),transparent 40%)}
+.htxt{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:center;max-width:620px}
+.tag{display:inline-block;align-self:flex-start;background:rgba(232,116,59,.18);color:var(--ember2);border:1px solid rgba(232,116,59,.45);padding:6px 14px;border-radius:999px;font-size:13px;font-weight:600;margin-bottom:18px}
+.hero h1{font-size:clamp(36px,5.6vw,64px);margin-bottom:16px}
+.hero h1 em{color:var(--ember2);font-style:italic}
+.hero p{color:#ddd3c6;font-size:18px;margin-bottom:28px;max-width:540px}
+.hb{display:flex;gap:12px;flex-wrap:wrap}
+.htxt>*{opacity:0;transform:translateY(26px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}
+.slide.on .htxt>*{opacity:1;transform:none}
+.slide.on .htxt>*:nth-child(2){transition-delay:.12s}.slide.on .htxt>*:nth-child(3){transition-delay:.24s}.slide.on .htxt>*:nth-child(4){transition-delay:.36s}
+.embers{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.embers i{position:absolute;bottom:-10px;width:5px;height:5px;border-radius:50%;background:var(--ember2);box-shadow:0 0 10px var(--ember);animation:rise linear infinite;opacity:0}
+@keyframes rise{0%{transform:translateY(0) translateX(0);opacity:0}10%{opacity:.9}100%{transform:translateY(-90vh) translateX(40px);opacity:0}}
+.harr{position:absolute;bottom:26px;right:4%;display:flex;gap:10px;z-index:5}
+.harr button{width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.25);color:#fff;font-size:22px;cursor:pointer}
+.dots{position:absolute;bottom:42px;left:4%;display:flex;gap:8px;z-index:5}
+.dots button{width:38px;height:4px;border:0;border-radius:4px;background:rgba(255,255,255,.3);cursor:pointer;position:relative;overflow:hidden;padding:0}
+.dots button.on::after{content:"";position:absolute;inset:0;background:var(--ember);animation:prog 6s linear forwards}
+@keyframes prog{from{transform:translateX(-100%)}to{transform:none}}
+.info{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:-52px;position:relative;z-index:6}
+.ib{background:var(--card);border:1px solid rgba(255,255,255,.07);border-radius:var(--r);padding:20px;display:flex;gap:14px;align-items:center;box-shadow:0 18px 40px rgba(0,0,0,.4)}
+.ib .ic{flex:none;width:46px;height:46px;border-radius:14px;background:rgba(232,116,59,.15);display:grid;place-items:center}
+.ib b{display:block;color:#fff;font-size:15px}.ib span{color:var(--mut);font-size:13.5px}
+@media(max-width:900px){.info{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.info{grid-template-columns:1fr;margin-top:-30px}}
+section{padding:90px 0}
+.sh{text-align:center;max-width:680px;margin:0 auto 40px}
+.k{color:var(--ember2);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:12.5px}
+.sh h2,.st h2{font-size:clamp(30px,4vw,44px);margin:8px 0 12px}
+.sh p{color:var(--mut)}
+/* story */
+.story{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.sp{position:relative;height:460px}
+.sp .a{position:absolute;left:0;top:0;width:72%;height:82%;border-radius:24px;overflow:hidden;box-shadow:0 26px 50px rgba(0,0,0,.5)}
+.sp .b{position:absolute;right:0;bottom:0;width:52%;height:52%;border-radius:20px;overflow:hidden;border:6px solid var(--bg);box-shadow:0 26px 50px rgba(0,0,0,.5)}
+.sp img{width:100%;height:100%;object-fit:cover}
+.badge-y{position:absolute;left:58%;top:8%;background:var(--ember);color:#fff;border-radius:50%;width:110px;height:110px;display:grid;place-items:center;text-align:center;font-weight:700;font-size:13px;line-height:1.2;box-shadow:0 14px 30px rgba(0,0,0,.4);animation:bob 4s ease-in-out infinite}
+.badge-y b{display:block;font-family:"Playfair Display";font-size:30px}
+@keyframes bob{50%{transform:translateY(-9px)}}
+.st p{color:var(--mut);margin-bottom:16px}
+.cnt{display:flex;gap:30px;margin:24px 0 28px;flex-wrap:wrap}
+.cnt b{font-family:"Playfair Display";font-size:36px;color:var(--ember2);display:block;line-height:1}
+.cnt span{font-size:13.5px;color:var(--mut)}
+@media(max-width:860px){.story{grid-template-columns:1fr}.sp{height:360px}}
+/* menu */
+#menu-s{background:var(--bg2)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:12px}
+.tabs button{border:1px solid rgba(255,255,255,.14);background:transparent;color:var(--txt);padding:10px 18px;border-radius:999px;font-weight:600;font-size:14px;cursor:pointer;transition:.25s;font-family:inherit}
+.tabs button.on,.tabs button:hover{background:var(--ember);border-color:var(--ember);color:#fff}
+.note{text-align:center;color:var(--mut);font-size:13px;margin-bottom:28px}
+.mgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media(max-width:980px){.mgrid{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.mgrid{grid-template-columns:1fr}}
+.dish{background:var(--card);border-radius:var(--r);overflow:hidden;border:1px solid rgba(255,255,255,.06);display:flex;flex-direction:column;transition:transform .3s,box-shadow .3s,border-color .3s;animation:fadeUp .5s both}
+.dish:hover{transform:translateY(-6px);box-shadow:0 20px 40px rgba(0,0,0,.45);border-color:rgba(232,116,59,.5)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.dimg{position:relative;aspect-ratio:16/10;overflow:hidden}
+.dimg img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.dish:hover .dimg img{transform:scale(1.07)}
+.lbl{position:absolute;top:12px;left:12px;background:var(--ember);color:#fff;font-size:11.5px;font-weight:700;padding:4px 10px;border-radius:999px}
+.lbl.v{background:var(--leaf)}
+.db{padding:16px 18px 18px;display:flex;flex-direction:column;flex:1}
+.dt{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.dt h3{font-size:19px}
+.dt b{font-family:"Playfair Display";font-size:21px;color:var(--ember2);white-space:nowrap}
+.db p{color:var(--mut);font-size:14px;margin:6px 0 14px}
+.db .btn{margin-top:auto;padding:10px 14px;font-size:13.5px;align-self:flex-start}
+/* special */
+.spec{position:relative;border-radius:28px;overflow:hidden;min-height:380px;display:flex;align-items:center}
+.spec>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.spec::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,8,6,.92),rgba(10,8,6,.55) 60%,rgba(10,8,6,.2))}
+.sin{position:relative;padding:44px;max-width:580px}
+.sin h2{font-size:clamp(28px,3.6vw,40px);margin:10px 0 12px}
+.sin p{color:#ddd3c6;margin-bottom:20px}
+.days{display:grid;gap:8px;margin-bottom:24px}
+.days div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed rgba(255,255,255,.18);padding-bottom:6px;font-size:14.5px}
+.days b{color:var(--ember2);white-space:nowrap}
+/* book */
+#book{background:var(--bg2)}
+.bk{display:grid;grid-template-columns:1.1fr .9fr;gap:30px}
+form{background:var(--card);border:1px solid rgba(255,255,255,.07);border-radius:24px;padding:28px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+form .full{grid-column:1/-1}
+form label{font-size:13px;color:var(--mut);font-weight:600;display:block;margin-bottom:6px}
+form input,form select,form textarea{width:100%;padding:12px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:#fff;font:inherit;font-size:16px;color-scheme:dark}
+form select option{color:#000}
+form textarea{min-height:90px;resize:vertical}
+.ok{display:none;background:rgba(127,163,107,.18);border:1px solid var(--leaf);padding:12px;border-radius:12px;font-size:14px}
+.ok.show{display:block;animation:fadeUp .5s}
+.side{display:grid;gap:14px;align-content:start}
+.sc{background:var(--card);border:1px solid rgba(255,255,255,.07);border-radius:20px;padding:22px}
+.sc h3{font-size:20px;margin-bottom:8px}
+.sc p,.sc li{color:var(--mut);font-size:14.5px}
+.sc ul{list-style:none;display:grid;gap:6px}
+.hours div{display:flex;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.06);padding:6px 0;font-size:14.5px}
+.hours div.today{color:var(--ember2);font-weight:600}
+@media(max-width:860px){.bk{grid-template-columns:1fr}form{grid-template-columns:1fr}}
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:190px;gap:14px;grid-auto-flow:dense}
+.gi{position:relative;border-radius:18px;overflow:hidden}
+.gi img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.gi:hover img{transform:scale(1.08)}
+.gi.w{grid-column:span 2}.gi.t{grid-row:span 2}
+.gi span{position:absolute;left:12px;bottom:12px;background:rgba(0,0,0,.55);backdrop-filter:blur(6px);color:#fff;font-size:12.5px;padding:5px 12px;border-radius:999px}
+@media(max-width:760px){.gal{grid-template-columns:1fr 1fr;grid-auto-rows:150px}}
+/* reviews */
+.revs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.rc{background:var(--card);border:1px solid rgba(255,255,255,.07);border-radius:var(--r);padding:24px}
+.sample{display:inline-block;font-size:11px;background:rgba(255,255,255,.08);color:var(--mut);padding:2px 8px;border-radius:999px;margin-bottom:10px;font-weight:600}
+.stars{color:#f5b942;letter-spacing:2px;margin-bottom:8px}
+.rc p{margin-bottom:14px;font-size:15px}
+.who{display:flex;align-items:center;gap:10px;font-size:14px}
+.who i{width:38px;height:38px;border-radius:50%;background:var(--ember);color:#fff;font-style:normal;display:grid;place-items:center;font-weight:700}
+.who small{display:block;color:var(--mut);font-size:12px}
+@media(max-width:860px){.revs{grid-template-columns:1fr}}
+/* map + faq */
+.loc{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.map{border-radius:22px;overflow:hidden;min-height:340px;background:var(--card)}
+.map iframe{width:100%;height:100%;min-height:340px;border:0;filter:grayscale(.3) contrast(1.05)}
+.faq{display:grid;gap:12px;align-content:start}
+details{border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:4px 20px;background:var(--card);transition:.3s}
+details[open]{border-color:var(--ember)}
+summary{cursor:pointer;list-style:none;font-weight:600;padding:15px 0;display:flex;justify-content:space-between;gap:12px;color:#fff}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:24px;line-height:1;color:var(--ember2);transition:transform .3s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{padding:0 0 16px;color:var(--mut)}
+@media(max-width:860px){.loc{grid-template-columns:1fr}}
+footer{background:#0b0907;color:#9d9284;padding:50px 0 30px;font-size:14px}
+.fg{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:26px;margin-bottom:30px}
+footer h4{color:#fff;font-size:15px;margin-bottom:12px;font-family:Inter}
+footer li{list-style:none;margin:6px 0}
+footer a:hover{color:var(--ember2)}
+.fb{border-top:1px solid rgba(255,255,255,.08);padding-top:20px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px}
+.fb a{color:var(--ember2)}
+@media(max-width:760px){.fg{grid-template-columns:1fr}}
+.wa{position:fixed;right:20px;bottom:20px;width:60px;height:60px;border-radius:50%;background:var(--wa);display:grid;place-items:center;z-index:70;box-shadow:0 10px 26px rgba(37,211,102,.5)}
+.wa::before{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--wa);animation:pulse 2s infinite}
+@keyframes pulse{to{transform:scale(1.6);opacity:0}}
+.rv{opacity:0;transform:translateY(34px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv,.htxt>*{opacity:1!important;transform:none!important}}
+</style>
+</head>
+<body>
+<div class="demo"><span data-i18n="demo">Demo website – fictional restaurant created by Jinhai Group. Prices are indicative of the Harare market.</span> <a href="https://wa.me/263782252140?text=Hello%20Jinhai%20Group%2C%20I%20want%20a%20website%20like%20the%20restaurant%20demo" target="_blank" rel="noopener" data-i18n="demoCta">Want a site like this?</a></div>
+
+<header id="hdr"><div class="wrap nav">
+ <a href="#top" class="logo"><span class="mk"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M12 2c2 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-4 2-7 1.5 1.5 2.5 3 3 3 0-2.5-1-4.5 1-7z" fill="#fff"/></svg></span><span>Ember &amp; Oak<small>Grill House · Harare</small></span></a>
+ <nav class="menu" id="menu"><a href="#story" data-i18n="nAbout">About</a><a href="#menu-s" data-i18n="nMenu">Menu</a><a href="#specials" data-i18n="nSpec">Specials</a><a href="#gallery" data-i18n="nGal">Gallery</a><a href="#visit" data-i18n="nVisit">Visit us</a></nav>
+ <div class="right"><div class="lang" role="group" aria-label="Language"><button data-l="en">EN</button><button data-l="fr">FR</button></div><a href="#book" class="btn btn-e hcta" data-i18n="hCta">Book a table</a><button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span></button></div>
+</div></header>
+
+<main id="top">
+<section class="hero" style="padding:0">
+ <div class="slide on"><img src="https://images.unsplash.com/photo-1508615263227-c5d58c1e5821?auto=format&fit=crop&w=1800&q=70" alt="" fetchpriority="high"><div class="wrap htxt"><span class="tag" data-i18n="s1t">Open-fire grill · Borrowdale, Harare</span><h1 data-i18n-html="s1h">Flame-grilled, <em>slow-cooked</em>, shared with friends</h1><p data-i18n="s1p">Prime Zimbabwean beef, peri-peri chicken and fresh bream cooked over real wood fire – with sadza, salads and cold drinks.</p><div class="hb"><a href="#book" class="btn btn-e" data-i18n="hCta">Book a table</a><a href="#menu-s" class="btn btn-g" data-i18n="s1b">See the menu</a></div></div></div>
+ <div class="slide"><img src="https://images.unsplash.com/photo-1667388969250-1c7220bf3f37?auto=format&fit=crop&w=1800&q=70" alt=""><div class="wrap htxt"><span class="tag" data-i18n="s2t">Family lunches &amp; date nights</span><h1 data-i18n-html="s2h">A warm room for <em>every occasion</em></h1><p data-i18n="s2p">Cosy indoor dining, a garden terrace and a private room for birthdays, team dinners and celebrations up to 40 guests.</p><div class="hb"><a href="#events" class="btn btn-e" data-i18n="s2b">Plan an event</a><a href="#gallery" class="btn btn-g" data-i18n="s2b2">Take a look inside</a></div></div></div>
+ <div class="slide"><img src="https://images.unsplash.com/photo-1601118964938-228a89955311?auto=format&fit=crop&w=1800&q=70" alt=""><div class="wrap htxt"><span class="tag" data-i18n="s3t">Order on WhatsApp</span><h1 data-i18n-html="s3h">Takeaway &amp; delivery <em>in 45 minutes</em></h1><p data-i18n="s3p">Send your order on WhatsApp, pay with EcoCash or cash, and enjoy our grill at home anywhere in northern Harare.</p><div class="hb"><a href="#menu-s" class="btn btn-e" data-i18n="s3b">Order now</a><a href="#visit" class="btn btn-g" data-i18n="s3b2">Delivery areas</a></div></div></div>
+ <div class="embers" id="embers"></div>
+ <div class="dots" id="dots"></div>
+ <div class="harr"><button id="prev" aria-label="Previous slide">‹</button><button id="next" aria-label="Next slide">›</button></div>
+</section>
+
+<div class="wrap info">
+ <div class="ib rv"><div class="ic"><svg width="22" height="22" fill="none" stroke="#f4a259" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><div><b data-i18n="i1">Open 7 days</b><span data-i18n="i1s">11:30 – 22:00</span></div></div>
+ <div class="ib rv"><div class="ic"><svg width="22" height="22" fill="none" stroke="#f4a259" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg></div><div><b data-i18n="i2">Borrowdale</b><span data-i18n="i2s">Sample address, Harare</span></div></div>
+ <div class="ib rv"><div class="ic"><svg width="22" height="22" fill="none" stroke="#f4a259" stroke-width="2" viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg></div><div><b data-i18n="i3">Delivery</b><span data-i18n="i3s">Northern suburbs · $3</span></div></div>
+ <div class="ib rv"><div class="ic"><svg width="22" height="22" fill="none" stroke="#f4a259" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="13" rx="2"/><path d="M2 10h20"/></svg></div><div><b data-i18n="i4">Easy payment</b><span>US$ · EcoCash · Card</span></div></div>
+</div>
+
+<section id="story"><div class="wrap story">
+ <div class="sp rv"><div class="a"><img src="https://images.unsplash.com/photo-1654922207993-2952fec328ae?auto=format&fit=crop&w=900&q=70" alt="Chef at the grill" loading="lazy"></div><div class="b"><img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=700&q=70" alt="Mixed grill" loading="lazy"></div><div class="badge-y"><div><b>10</b><span data-i18n="yrs">years of fire</span></div></div></div>
+ <div class="st rv"><span class="k" data-i18n="stK">Our story</span><h2 data-i18n="stH">Real fire, local beef, generous plates</h2><p data-i18n="stP1">Ember &amp; Oak started as a weekend braai between friends. Today our grill masters cook every steak over hardwood coals, the way Zimbabweans love it – with honest portions and a smile.</p><p data-i18n="stP2">We buy our beef from farms around Marondera, our vegetables from Mbare market and bake our bread every morning.</p>
+ <div class="cnt"><div><b data-count="60">0</b><span data-i18n="c1">seats inside &amp; out</span></div><div><b data-count="35">0</b><span data-i18n="c2">dishes on the menu</span></div><div><b data-count="4.8" data-dec="1">0</b><span data-i18n="c3">average rating</span></div></div>
+ <a href="#menu-s" class="btn btn-e" data-i18n="s1b">See the menu</a></div>
+</div></section>
+
+<section id="menu-s"><div class="wrap">
+ <div class="sh rv"><span class="k" data-i18n="mK">Menu</span><h2 data-i18n="mH">From the fire to your table</h2><p data-i18n="mP">Tap “Order” to send the dish straight to our WhatsApp – for takeaway, delivery or to reserve it with your table.</p></div>
+ <div class="tabs" id="tabs"></div>
+ <p class="note" data-i18n="mNote">Prices in US$ – indicative of the Harare market, December 2026.</p>
+ <div class="mgrid" id="mgrid"></div>
+</div></section>
+
+<section id="specials"><div class="wrap">
+ <div class="spec rv"><img src="https://images.unsplash.com/photo-1766589152485-9aafd9812a19?auto=format&fit=crop&w=1600&q=70" alt="" loading="lazy">
+  <div class="sin"><span class="tag" data-i18n="spT">This week at Ember &amp; Oak</span><h2 data-i18n="spH">Daily specials</h2><p data-i18n="spP">One great deal every day – dine in, takeaway or delivery.</p><div class="days" id="days"></div><a class="btn btn-e" id="spWa" target="_blank" rel="noopener" data-i18n="spB">Reserve today's special</a></div>
+ </div>
+</div></section>
+
+<section id="book"><div class="wrap">
+ <div class="sh rv"><span class="k" data-i18n="bK">Reservations</span><h2 data-i18n="bH">Book your table</h2><p data-i18n="bP">Choose your date and time – we confirm on WhatsApp within 15 minutes.</p></div>
+ <div class="bk">
+  <form name="booking" method="POST" data-netlify="true" netlify-honeypot="bot-field" id="bform" class="rv">
+   <input type="hidden" name="form-name" value="booking"><p hidden><label>Don't fill: <input name="bot-field"></label></p>
+   <div><label for="bn" data-i18n="fN">Name</label><input id="bn" name="name" required autocomplete="name"></div>
+   <div><label for="bp" data-i18n="fP">Phone / WhatsApp</label><input id="bp" name="phone" type="tel" required autocomplete="tel"></div>
+   <div><label for="bd" data-i18n="fD">Date</label><input id="bd" name="date" type="date" required></div>
+   <div><label for="bt" data-i18n="fT">Time</label><select id="bt" name="time"></select></div>
+   <div><label for="bg" data-i18n="fG">Guests</label><select id="bg" name="guests"></select></div>
+   <div><label for="ba" data-i18n="fA">Area</label><select id="ba" name="area"><option data-i18n="a1">Indoor</option><option data-i18n="a2">Garden terrace</option><option data-i18n="a3">Private room</option></select></div>
+   <div class="full"><label for="bm" data-i18n="fM">Special request</label><textarea id="bm" name="message" data-i18n-ph="fMph" placeholder="Birthday cake, high chair, allergies…"></textarea></div>
+   <div class="full" style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn btn-e" type="submit" data-i18n="fS">Request my table</button><a class="btn btn-w" id="bwa" target="_blank" rel="noopener" data-i18n="fW">Book on WhatsApp</a></div>
+   <div class="full ok" id="ok" data-i18n="fOk">Thank you! This is a demo, so no real booking was made – on a live site the restaurant would confirm on WhatsApp.</div>
+  </form>
+  <div class="side">
+   <div class="sc rv hours" id="hours"><h3 data-i18n="hH">Opening hours</h3></div>
+   <div class="sc rv" id="events"><h3 data-i18n="eH">Events &amp; private dining</h3><ul><li data-i18n="e1">• Birthdays, graduations and family gatherings</li><li data-i18n="e2">• Team lunches and end-of-year parties</li><li data-i18n="e3">• Set menus from US$18 per person</li></ul><a class="btn btn-w" id="ewa" target="_blank" rel="noopener" style="margin-top:14px" data-i18n="eB">Ask for an event quote</a></div>
+  </div>
+ </div>
+</div></section>
+
+<section id="gallery"><div class="wrap">
+ <div class="sh rv"><span class="k" data-i18n="gK">Gallery</span><h2 data-i18n="gH">The Ember &amp; Oak experience</h2></div>
+ <div class="gal" id="gal"></div>
+</div></section>
+
+<section style="background:var(--bg2)"><div class="wrap">
+ <div class="sh rv"><span class="k" data-i18n="rK">Guests</span><h2 data-i18n="rH">What our guests say</h2></div>
+ <div class="revs">
+  <div class="rc rv"><span class="sample" data-i18n="smp">Sample review</span><div class="stars">★★★★★</div><p data-i18n="r1">“Best T-bone in Harare, cooked exactly as I asked. The garden terrace is perfect on a Friday evening.”</p><div class="who"><i>F</i><div>Farai M.<small>Borrowdale</small></div></div></div>
+  <div class="rc rv"><span class="sample" data-i18n="smp">Sample review</span><div class="stars">★★★★★</div><p data-i18n="r2">“We booked the private room for my mother's 60th. The staff decorated, the platter was huge and everyone left happy.”</p><div class="who"><i>N</i><div>Nyasha K.<small>Avondale</small></div></div></div>
+  <div class="rc rv"><span class="sample" data-i18n="smp">Sample review</span><div class="stars">★★★★☆</div><p data-i18n="r3">“Ordered on WhatsApp, paid with EcoCash, food arrived hot in 40 minutes. The peri-peri chicken is addictive.”</p><div class="who"><i>T</i><div>Tatenda C.<small>Mount Pleasant</small></div></div></div>
+ </div>
+</div></section>
+
+<section id="visit"><div class="wrap">
+ <div class="sh rv"><span class="k" data-i18n="vK">Visit us</span><h2 data-i18n="vH">Find us &amp; frequently asked questions</h2><p data-i18n="vP">Sample address for this demo.</p></div>
+ <div class="loc"><div class="map rv"><iframe title="Map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Borrowdale%20Harare&output=embed"></iframe></div><div class="faq rv" id="faq"></div></div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+ <div class="fg"><div><a class="logo" href="#top" style="margin-bottom:12px"><span class="mk"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M12 2c2 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-4 2-7 1.5 1.5 2.5 3 3 3 0-2.5-1-4.5 1-7z" fill="#fff"/></svg></span><span>Ember &amp; Oak<small>Grill House · Harare</small></span></a><p data-i18n="fAb">Fictional restaurant created as a demo by Jinhai Group.</p></div>
+ <div><h4 data-i18n="fC">Contact</h4><ul><li>WhatsApp +263 77 000 0000 <small>(sample)</small></li><li><span data-i18n="call">Phone</span> +263 242 000 000 <small>(sample)</small></li><li>hello@example.com</li></ul></div>
+ <div><h4 data-i18n="fL">Links</h4><ul><li><a href="#menu-s" data-i18n="nMenu">Menu</a></li><li><a href="#book" data-i18n="hCta">Book a table</a></li><li><a href="#events" data-i18n="eH">Events &amp; private dining</a></li></ul></div></div>
+ <div class="fb"><span>© 2026 Ember &amp; Oak – <span data-i18n="fDemo">demo, fictional business</span></span><span>Photos: <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a> · <span data-i18n-html="fBy">Website by <a href="https://jinhaigrp.com" target="_blank" rel="noopener">Jinhai Group</a></span></span></div>
+</div></footer>
+<a class="wa" href="https://wa.me/263770000000" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.7 15l-1.3 5 5.1-1.3A10 10 0 1 0 12 2zm5.3 13.7c-.2.6-1.3 1.2-1.8 1.2s-1 .3-3.4-.7a11 11 0 0 1-4.3-3.9c-.3-.5-1-1.5-1-2.8s.7-2 1-2.3c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1 2.2 1.4 2.5 1.5.3.2.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.1.1.7-.1 1.3z"/></svg></a>
+
+<script>
+{
+const WA='263770000000';
+const U=(id,w)=>'https://images.unsplash.com/photo-'+id+'?auto=format&fit=crop&w='+w+'&q=70';
+const wa=t=>'https://wa.me/'+WA+'?text='+encodeURIComponent(t);
+const M=[
+ {c:'grill',img:'1600891964092-4316c288032e',p:18,b:'hot',n:{en:'T-bone steak 500g',fr:'T-bone 500 g'},d:{en:'Marondera beef, hand-cut chips, pepper or mushroom sauce',fr:'Bœuf de Marondera, frites maison, sauce poivre ou champignons'}},
+ {c:'grill',img:'1555939594-58d7cb561ad1',p:32,n:{en:'Ember platter for two',fr:'Plateau Ember pour deux'},d:{en:'Beef skewers, boerewors, chicken wings, chips and salad',fr:'Brochettes de bœuf, boerewors, ailes de poulet, frites et salade'}},
+ {c:'grill',img:'1766589152485-9aafd9812a19',p:16,n:{en:'Sticky beef ribs',fr:'Travers de bœuf caramélisés'},d:{en:'Slow-smoked 6 hours, house BBQ glaze, coleslaw',fr:'Fumés 6 heures, sauce barbecue maison, coleslaw'}},
+ {c:'grill',img:'1777891258069-454e66f8bedc',p:12,b:'hot',n:{en:'Peri-peri half chicken',fr:'Demi-poulet peri-peri'},d:{en:'Flame-grilled, mild or hot, with rice or chips',fr:'Grillé au feu, doux ou piquant, avec riz ou frites'}},
+ {c:'mains',img:'1665401015549-712c0dc5ef85',p:15,n:{en:'Whole Kariba bream',fr:'Brème entière de Kariba'},d:{en:'Grilled with lemon butter, sadza or rice, greens',fr:'Grillée au beurre citronné, sadza ou riz, légumes verts'}},
+ {c:'mains',img:'1763048443535-1243379234e2',p:8,b:'loc',n:{en:'Beef stew & sadza',fr:'Ragoût de bœuf et sadza'},d:{en:'Slow-cooked beef, covo greens, white sadza',fr:'Bœuf mijoté, chou covo, sadza blanc'}},
+ {c:'mains',img:'1603496987674-79600a000f55',p:9,n:{en:'Chicken & spiced rice',fr:'Poulet et riz épicé'},d:{en:'Oven-roasted chicken leg, tomato rice, salad',fr:'Cuisse de poulet rôtie, riz à la tomate, salade'}},
+ {c:'mains',img:'1568901346375-23c9450c58cd',p:10,n:{en:'Ember smash burger',fr:'Burger Ember'},d:{en:'Double beef, cheddar, onion jam, fries',fr:'Double bœuf, cheddar, confit d’oignons, frites'}},
+ {c:'light',img:'1546069901-ba9599a7e63c',p:7,b:'veg',n:{en:'Garden bowl',fr:'Bol du jardin'},d:{en:'Greens, chickpeas, avocado, seeds, lemon dressing',fr:'Verdures, pois chiches, avocat, graines, vinaigrette citron'}},
+ {c:'light',img:'1619957666910-bf7ba37cda1b',p:8,b:'veg',n:{en:'Vegetarian fire plate',fr:'Assiette végétarienne au feu'},d:{en:'Charred butternut, beans, rice and green sauce',fr:'Butternut grillée, haricots, riz et sauce verte'}},
+ {c:'dessert',img:'1476887334197-56adbf254e1a',p:5,n:{en:'Berry tart',fr:'Tarte aux fruits rouges'},d:{en:'Baked daily, with vanilla ice cream',fr:'Cuite chaque jour, glace vanille'}},
+ {c:'drinks',img:'1551024709-8f23befc6f87',p:4,n:{en:'House mocktails',fr:'Mocktails maison'},d:{en:'Passion fruit, mint & lime or berry fizz',fr:'Fruit de la passion, menthe-citron vert ou fruits rouges pétillants'}},
+ {c:'drinks',img:'1497534446932-c925b458314e',p:3,n:{en:'Fresh juice',fr:'Jus frais'},d:{en:'Orange, mango or watermelon, pressed to order',fr:'Orange, mangue ou pastèque, pressé à la commande'}},
+ {c:'drinks',img:'1761783768352-e7f42bfa9988',p:3,n:{en:'Cappuccino',fr:'Cappuccino'},d:{en:'Zimbabwean Chipinge coffee beans',fr:'Café de Chipinge (Zimbabwe)'}}
+];
+const CATS=['all','grill','mains','light','dessert','drinks'];
+const SPECIALS={en:[['Monday','Burger + drink','$11'],['Tuesday','2-for-1 peri-peri chicken','$12'],['Wednesday','Ribs night','$13'],['Thursday','Bream & sadza','$12'],['Friday','Platter for two + 2 mocktails','$36'],['Weekend','Family lunch for 4','$45']],fr:[['Lundi','Burger + boisson','11 $'],['Mardi','2 demi-poulets peri-peri pour 1','12 $'],['Mercredi','Soirée travers','13 $'],['Jeudi','Brème et sadza','12 $'],['Vendredi','Plateau pour deux + 2 mocktails','36 $'],['Week-end','Déjeuner famille pour 4','45 $']]};
+const HOURS={en:[['Monday – Thursday','11:30 – 22:00'],['Friday – Saturday','11:30 – 23:00'],['Sunday','11:30 – 21:00']],fr:[['Lundi – jeudi','11h30 – 22h00'],['Vendredi – samedi','11h30 – 23h00'],['Dimanche','11h30 – 21h00']]};
+const GAL=[['1776763255189-3c8237aec808','w'],['1600565193348-f74bd3c7ccdf','t'],['1657313666513-70770d329ef4',''],['1579027989536-b7b1f875659b',''],['1778694277039-5cbf0b9a1fcf','w'],['1508424757105-b6d5ad9329d0','w']];
+const FAQ={en:[['Do I need to book?','Walk-ins are welcome, but we recommend booking for Friday and Saturday evenings and for groups of 6 or more.'],['Do you deliver?','Yes, to the northern suburbs of Harare (Borrowdale, Mount Pleasant, Avondale, Greendale…) for US$3. Order on WhatsApp.'],['Which payments do you accept?','US dollars cash, EcoCash, ZiG at the official rate and Visa/Mastercard.'],['Do you have vegetarian options?','Yes – look for the green “Vegetarian” label on the menu. Tell us about allergies when you book.'],['Is there parking and a kids area?','Secure parking with a guard, high chairs and a small play corner in the garden.']],fr:[['Faut-il réserver ?','Vous pouvez venir sans réservation, mais nous la conseillons le vendredi et le samedi soir et pour les groupes de 6 personnes ou plus.'],['Livrez-vous ?','Oui, dans les quartiers nord de Harare (Borrowdale, Mount Pleasant, Avondale, Greendale…) pour 3 US$. Commandez sur WhatsApp.'],['Quels paiements acceptez-vous ?','Dollars US en espèces, EcoCash, ZiG au taux officiel et Visa/Mastercard.'],['Avez-vous des plats végétariens ?','Oui – repérez l’étiquette verte « Végétarien » sur le menu. Signalez vos allergies à la réservation.'],['Y a-t-il un parking et un coin enfants ?','Parking surveillé, chaises hautes et petit coin jeux dans le jardin.']]};
+const T={en:{demo:'Demo website – fictional restaurant created by Jinhai Group. Prices are indicative of the Harare market.',demoCta:'Want a site like this?',nAbout:'About',nMenu:'Menu',nSpec:'Specials',nGal:'Gallery',nVisit:'Visit us',hCta:'Book a table',
+s1t:'Open-fire grill · Borrowdale, Harare',s1h:'Flame-grilled, <em>slow-cooked</em>, shared with friends',s1p:'Prime Zimbabwean beef, peri-peri chicken and fresh bream cooked over real wood fire – with sadza, salads and cold drinks.',s1b:'See the menu',
+s2t:'Family lunches & date nights',s2h:'A warm room for <em>every occasion</em>',s2p:'Cosy indoor dining, a garden terrace and a private room for birthdays, team dinners and celebrations up to 40 guests.',s2b:'Plan an event',s2b2:'Take a look inside',
+s3t:'Order on WhatsApp',s3h:'Takeaway &amp; delivery <em>in 45 minutes</em>',s3p:'Send your order on WhatsApp, pay with EcoCash or cash, and enjoy our grill at home anywhere in northern Harare.',s3b:'Order now',s3b2:'Delivery areas',
+i1:'Open 7 days',i1s:'11:30 – 22:00',i2:'Borrowdale',i2s:'Sample address, Harare',i3:'Delivery',i3s:'Northern suburbs · $3',i4:'Easy payment',
+yrs:'years of fire',stK:'Our story',stH:'Real fire, local beef, generous plates',stP1:'Ember & Oak started as a weekend braai between friends. Today our grill masters cook every steak over hardwood coals, the way Zimbabweans love it – with honest portions and a smile.',stP2:'We buy our beef from farms around Marondera, our vegetables from Mbare market and bake our bread every morning.',c1:'seats inside & out',c2:'dishes on the menu',c3:'average rating',
+mK:'Menu',mH:'From the fire to your table',mP:'Tap “Order” to send the dish straight to our WhatsApp – for takeaway, delivery or to reserve it with your table.',mNote:'Prices in US$ – indicative of the Harare market, December 2026.',
+c_all:'All',c_grill:'From the grill',c_mains:'Mains',c_light:'Light & veggie',c_dessert:'Desserts',c_drinks:'Drinks',hot:'Chef’s pick',veg:'Vegetarian',loc:'Local favourite',order:'Order',waHi:'Hello Ember & Oak, I would like to order:',
+spT:'This week at Ember & Oak',spH:'Daily specials',spP:'One great deal every day – dine in, takeaway or delivery.',spB:'Reserve today\'s special',spWa:'Hello Ember & Oak, I would like today\'s special:',
+bK:'Reservations',bH:'Book your table',bP:'Choose your date and time – we confirm on WhatsApp within 15 minutes.',fN:'Name',fP:'Phone / WhatsApp',fD:'Date',fT:'Time',fG:'Guests',fA:'Area',a1:'Indoor',a2:'Garden terrace',a3:'Private room',fM:'Special request',fMph:'Birthday cake, high chair, allergies…',fS:'Request my table',fW:'Book on WhatsApp',fOk:'Thank you! This is a demo, so no real booking was made – on a live site the restaurant would confirm on WhatsApp.',guest:'guest',guests:'guests',bookMsg:'Hello Ember & Oak, I would like to book a table',
+hH:'Opening hours',eH:'Events & private dining',e1:'• Birthdays, graduations and family gatherings',e2:'• Team lunches and end-of-year parties',e3:'• Set menus from US$18 per person',eB:'Ask for an event quote',eWa:'Hello Ember & Oak, I would like a quote for an event.',
+gK:'Gallery',gH:'The Ember & Oak experience',g:['Main dining room','At the grill','Signature cocktails','Garden terrace','Friday nights','Bar & lounge'],
+rK:'Guests',rH:'What our guests say',smp:'Sample review',r1:'“Best T-bone in Harare, cooked exactly as I asked. The garden terrace is perfect on a Friday evening.”',r2:'“We booked the private room for my mother\'s 60th. The staff decorated, the platter was huge and everyone left happy.”',r3:'“Ordered on WhatsApp, paid with EcoCash, food arrived hot in 40 minutes. The peri-peri chicken is addictive.”',
+vK:'Visit us',vH:'Find us & frequently asked questions',vP:'Sample address for this demo.',fAb:'Fictional restaurant created as a demo by Jinhai Group.',fC:'Contact',call:'Phone',fL:'Links',fDemo:'demo, fictional business',fBy:'Website by <a href="https://jinhaigrp.com" target="_blank" rel="noopener">Jinhai Group</a>'},
+fr:{demo:'Site de démonstration – restaurant fictif créé par Jinhai Group. Prix indicatifs du marché de Harare.',demoCta:'Vous voulez un site comme celui-ci ?',nAbout:'À propos',nMenu:'Menu',nSpec:'Plats du jour',nGal:'Galerie',nVisit:'Nous trouver',hCta:'Réserver une table',
+s1t:'Grill au feu de bois · Borrowdale, Harare',s1h:'Grillé à la flamme, <em>mijoté lentement</em>, partagé entre amis',s1p:'Bœuf du Zimbabwe, poulet peri-peri et brème fraîche cuits au vrai feu de bois – avec sadza, salades et boissons fraîches.',s1b:'Voir le menu',
+s2t:'Déjeuners en famille et dîners en amoureux',s2h:'Une salle chaleureuse <em>pour chaque occasion</em>',s2p:'Salle cosy, terrasse dans le jardin et salon privé pour anniversaires, dîners d’équipe et fêtes jusqu’à 40 personnes.',s2b:'Organiser un événement',s2b2:'Visiter la salle',
+s3t:'Commande sur WhatsApp',s3h:'À emporter et livré <em>en 45 minutes</em>',s3p:'Envoyez votre commande sur WhatsApp, payez par EcoCash ou en espèces, et savourez notre grill chez vous dans le nord de Harare.',s3b:'Commander',s3b2:'Zones de livraison',
+i1:'Ouvert 7j/7',i1s:'11h30 – 22h00',i2:'Borrowdale',i2s:'Adresse d’exemple, Harare',i3:'Livraison',i3s:'Quartiers nord · 3 $',i4:'Paiement facile',
+yrs:'ans de feu',stK:'Notre histoire',stH:'Vrai feu, bœuf local, assiettes généreuses',stP1:'Ember & Oak a commencé comme un braai du week-end entre amis. Aujourd’hui, nos maîtres grilleurs cuisent chaque steak sur braises de bois dur, comme les Zimbabwéens l’aiment – avec des portions honnêtes et le sourire.',stP2:'Notre bœuf vient de fermes autour de Marondera, nos légumes du marché de Mbare, et notre pain est cuit chaque matin.',c1:'places dedans et dehors',c2:'plats au menu',c3:'note moyenne',
+mK:'Menu',mH:'Du feu à votre table',mP:'Touchez « Commander » pour envoyer le plat directement sur notre WhatsApp – à emporter, en livraison ou avec votre réservation.',mNote:'Prix en US$ – indicatifs du marché de Harare, décembre 2026.',
+c_all:'Tout',c_grill:'Au grill',c_mains:'Plats',c_light:'Léger et végétarien',c_dessert:'Desserts',c_drinks:'Boissons',hot:'Choix du chef',veg:'Végétarien',loc:'Favori local',order:'Commander',waHi:'Bonjour Ember & Oak, je voudrais commander :',
+spT:'Cette semaine chez Ember & Oak',spH:'Plats du jour',spP:'Une belle offre chaque jour – sur place, à emporter ou en livraison.',spB:'Réserver le plat du jour',spWa:'Bonjour Ember & Oak, je voudrais le plat du jour :',
+bK:'Réservations',bH:'Réservez votre table',bP:'Choisissez la date et l’heure – confirmation sur WhatsApp en 15 minutes.',fN:'Nom',fP:'Téléphone / WhatsApp',fD:'Date',fT:'Heure',fG:'Personnes',fA:'Espace',a1:'Salle',a2:'Terrasse jardin',a3:'Salon privé',fM:'Demande particulière',fMph:'Gâteau d’anniversaire, chaise haute, allergies…',fS:'Demander ma table',fW:'Réserver sur WhatsApp',fOk:'Merci ! Ceci est une démo : aucune réservation réelle n’a été faite. Sur un vrai site, le restaurant confirmerait sur WhatsApp.',guest:'personne',guests:'personnes',bookMsg:'Bonjour Ember & Oak, je voudrais réserver une table',
+hH:'Horaires',eH:'Événements et salon privé',e1:'• Anniversaires, remises de diplômes et réunions de famille',e2:'• Déjeuners d’équipe et fêtes de fin d’année',e3:'• Menus de groupe dès 18 US$ par personne',eB:'Demander un devis événement',eWa:'Bonjour Ember & Oak, je voudrais un devis pour un événement.',
+gK:'Galerie',gH:'L’expérience Ember & Oak',g:['Salle principale','Au grill','Cocktails maison','Terrasse jardin','Les vendredis soir','Bar et lounge'],
+rK:'Clients',rH:'Ce que disent nos clients',smp:'Exemple d’avis',r1:'« Le meilleur T-bone de Harare, cuit exactement comme demandé. La terrasse est parfaite le vendredi soir. »',r2:'« Nous avons réservé le salon privé pour les 60 ans de ma mère. L’équipe a décoré, le plateau était énorme et tout le monde est reparti ravi. »',r3:'« Commande sur WhatsApp, paiement EcoCash, livré chaud en 40 minutes. Le poulet peri-peri est irrésistible. »',
+vK:'Nous trouver',vH:'Adresse et questions fréquentes',vP:'Adresse d’exemple pour cette démo.',fAb:'Restaurant fictif créé comme démo par Jinhai Group.',fC:'Contact',call:'Téléphone',fL:'Liens',fDemo:'démo, entreprise fictive',fBy:'Site réalisé par <a href="https://jinhaigrp.com" target="_blank" rel="noopener">Jinhai Group</a>'}};
+let L='en',cur='all';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const money=v=>L==='fr'?v+' $':'$'+v;
+function tabs(){$('#tabs').innerHTML=CATS.map(c=>`<button class="${c===cur?'on':''}" data-c="${c}" aria-pressed="${c===cur}">${T[L]['c_'+c]}</button>`).join('');$$('#tabs button').forEach(b=>b.onclick=()=>{cur=b.dataset.c;tabs();grid()})}
+function grid(){$('#mgrid').innerHTML=M.filter(m=>cur==='all'||m.c===cur).map((m,i)=>`<article class="dish" style="animation-delay:${Math.min(i,8)*50}ms"><div class="dimg">${m.b?`<span class="lbl ${m.b==='veg'?'v':''}">${T[L][m.b]}</span>`:''}<img src="${U(m.img,700)}" alt="${m.n[L]}" loading="lazy" width="700" height="438"></div><div class="db"><div class="dt"><h3>${m.n[L]}</h3><b>${money(m.p)}</b></div><p>${m.d[L]}</p><a class="btn btn-w" target="_blank" rel="noopener" href="${wa(T[L].waHi+' '+m.n[L]+' ('+money(m.p)+')')}">${T[L].order}</a></div></article>`).join('')}
+function specials(){const d=new Date().getDay(),idx=d===0||d===6?5:d-1;$('#days').innerHTML=SPECIALS[L].map((s,i)=>`<div style="${i===idx?'color:#fff;font-weight:600':''}"><span>${s[0]} – ${s[1]}</span><b>${s[2]}</b></div>`).join('');$('#spWa').href=wa(T[L].spWa+' '+SPECIALS[L][idx][1])}
+function hours(){const d=new Date().getDay(),idx=d===0?2:(d>=5?1:0);$('#hours').innerHTML=`<h3>${T[L].hH}</h3>`+HOURS[L].map((h,i)=>`<div class="${i===idx?'today':''}"><span>${h[0]}</span><span>${h[1]}</span></div>`).join('')}
+function gal(){$('#gal').innerHTML=GAL.map((g,i)=>`<div class="gi ${g[1]}"><img src="${U(g[0],g[1]==='w'?900:500)}" alt="${T[L].g[i]}" loading="lazy"><span>${T[L].g[i]}</span></div>`).join('')}
+function faq(){$('#faq').innerHTML=FAQ[L].map((f,i)=>`<details ${i===0?'open':''}><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('')}
+function form(){const t=$('#bt'),g=$('#bg'),tv=t.value,gv=g.value;let o='';for(let h=12;h<=21;h++)for(const m of['00','30'])o+=`<option>${h}:${m}</option>`;t.innerHTML=o;t.value=tv||'19:00';g.innerHTML=Array.from({length:12},(_,i)=>`<option value="${i+1}">${i+1} ${i?T[L].guests:T[L].guest}</option>`).join('');g.value=gv||2;bwa()}
+function bwa(){const f=$('#bform');$('#bwa').href=wa(`${T[L].bookMsg}: ${f.date.value||'—'} ${f.time.value}, ${f.guests.value} ${T[L].guests}, ${f.area.value}. ${f.name.value}`)}
+function setLang(l){L=l;document.documentElement.lang=l;try{localStorage.setItem('ember-lang',l)}catch(e){}
+ $$('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===l));
+ $$('[data-i18n]').forEach(e=>{const v=T[l][e.dataset.i18n];if(typeof v==='string')e.textContent=v});
+ $$('[data-i18n-html]').forEach(e=>e.innerHTML=T[l][e.dataset.i18nHtml]);
+ $$('[data-i18n-ph]').forEach(e=>e.placeholder=T[l][e.dataset.i18nPh]);
+ tabs();grid();specials();hours();gal();faq();form();$('#ewa').href=wa(T[l].eWa)}
+let pref='en';try{pref=localStorage.getItem('ember-lang')||((navigator.language||'').startsWith('fr')?'fr':'en')}catch(e){pref=(navigator.language||'').startsWith('fr')?'fr':'en'}
+$$('.lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
+const today=new Date(),pad=n=>String(n).padStart(2,'0');$('#bd').min=today.getFullYear()+'-'+pad(today.getMonth()+1)+'-'+pad(today.getDate());
+setLang(pref);
+['input','change'].forEach(ev=>$('#bform').addEventListener(ev,bwa));
+const h=$('#hdr');addEventListener('scroll',()=>h.classList.toggle('shrink',scrollY>30),{passive:true});
+const bg=$('#burger'),mn=$('#menu');bg.onclick=()=>{const o=mn.classList.toggle('open');bg.setAttribute('aria-expanded',o)};$$('#menu a').forEach(a=>a.onclick=()=>{mn.classList.remove('open');bg.setAttribute('aria-expanded',false)});
+/* embers */
+$('#embers').innerHTML=Array.from({length:22},()=>`<i style="left:${Math.random()*100}%;animation-duration:${6+Math.random()*7}s;animation-delay:${Math.random()*8}s;transform:scale(${.5+Math.random()})"></i>`).join('');
+/* slider */
+const sl=$$('.slide');let si=0,timer;$('#dots').innerHTML=sl.map((_,i)=>`<button aria-label="Slide ${i+1}"></button>`).join('');const dts=$$('#dots button');
+function go(n){sl[si].classList.remove('on');dts[si].classList.remove('on');si=(n+sl.length)%sl.length;sl[si].classList.add('on');void dts[si].offsetWidth;dts[si].classList.add('on');clearInterval(timer);timer=setInterval(()=>go(si+1),6000)}
+dts.forEach((d,i)=>d.onclick=()=>go(i));$('#prev').onclick=()=>go(si-1);$('#next').onclick=()=>go(si+1);
+let tx=0;const hero=$('.hero');hero.addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});hero.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>40)go(si+(dx<0?1:-1))});go(0);
+/* reveal + counters */
+function count(el){const to=+el.dataset.count,dec=+(el.dataset.dec||0),t0=performance.now();(function f(t){const p=Math.min((t-t0)/1400,1);el.textContent=(to*(1-Math.pow(1-p,3))).toFixed(dec);if(p<1)requestAnimationFrame(f)})(t0)}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const s=[...e.target.parentNode.children].filter(c=>c.classList.contains('rv'));e.target.style.transitionDelay=(s.indexOf(e.target)%4*90)+'ms';e.target.classList.add('in');e.target.querySelectorAll('[data-count]').forEach(count);io.unobserve(e.target)}}),{threshold:.12});
+$$('.rv').forEach(e=>io.observe(e));
+$('#bform').addEventListener('submit',e=>{e.preventDefault();const f=e.target;fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()}).catch(()=>{}).finally(()=>{$('#ok').classList.add('show');f.reset();form()})});
+}
+</script>
+</body>
+</html>
