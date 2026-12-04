@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mhuri Home &amp; Electric – Appliances &amp; Furniture in Harare (Demo)</title>
+<meta name="description" content="Demo website by Jinhai Group: a fictional appliance and furniture store in Zimbabwe with prices in US$, lay-by, delivery and WhatsApp ordering.">
+<link rel="canonical" href="https://electro.jinhaigrp.com/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2315171c'/%3E%3Cpath d='M14 34 32 18l18 16v14H14z' fill='%23ff7a1a'/%3E%3Cpath d='M34 26l-6 10h6l-4 10 10-14h-6l4-6z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#15171c;--ink2:#22252d;--sand:#f6f1ea;--sand2:#ede4d8;--org:#ff7a1a;--org2:#ffa04d;--teal:#0fa89b;--teal2:#d9f4f1;--txt:#2b2d33;--mut:#6b6f78;--wa:#25d366;--r:18px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;color:var(--txt);background:#fff;line-height:1.55;overflow-x:hidden}
+h1,h2,h3,h4{font-family:Sora,Inter,sans-serif;color:var(--ink);line-height:1.15}
+a{color:inherit;text-decoration:none}
+img,svg{display:block;max-width:100%}
+.wrap{width:min(1180px,92%);margin:auto}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:999px;font-weight:600;border:0;cursor:pointer;font-size:15px;transition:transform .25s,box-shadow .25s,background .25s}
+.btn:hover{transform:translateY(-2px)}
+.btn-o{background:var(--org);color:#fff;box-shadow:0 10px 24px rgba(255,122,26,.35)}
+.btn-o:hover{background:#ff6a00}
+.btn-g{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.3)}
+.btn-w{background:var(--wa);color:#fff}
+.btn-d{background:var(--ink);color:#fff}
+:focus-visible{outline:3px solid var(--org);outline-offset:3px}
+/* demo bar */
+.demo{background:#111;color:#e9e9e9;font-size:13px;text-align:center;padding:8px 12px}
+.demo a{color:var(--org2);font-weight:600;text-decoration:underline}
+/* header */
+header{position:sticky;top:0;z-index:50;background:rgba(21,23,28,.92);backdrop-filter:blur(10px);transition:box-shadow .3s}
+header.shrink{box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:72px;transition:height .3s;gap:14px}
+header.shrink .nav{height:60px}
+.logo{display:flex;align-items:center;gap:10px;color:#fff;font-family:Sora;font-weight:800;font-size:19px;white-space:nowrap}
+.logo small{display:block;font-family:Inter;font-weight:500;font-size:11px;color:#b9bcc4;letter-spacing:.08em;text-transform:uppercase}
+.logo .mk{width:40px;height:40px;border-radius:12px;background:var(--org);display:grid;place-items:center;flex:none}
+.menu{display:flex;gap:4px;align-items:center}
+.menu a{color:#e8e8ea;font-size:14.5px;font-weight:500;padding:8px 12px;position:relative;white-space:nowrap}
+.menu a::after{content:"";position:absolute;left:12px;bottom:3px;height:2px;width:0;background:var(--org);transition:width .25s}
+.menu a:hover::after{width:calc(100% - 24px)}
+.right{display:flex;align-items:center;gap:10px}
+.lang{display:flex;background:rgba(255,255,255,.1);border-radius:999px;padding:3px}
+.lang button{border:0;background:none;color:#cfd2d8;font-weight:700;font-size:12px;padding:6px 10px;border-radius:999px;cursor:pointer}
+.lang button.on{background:var(--org);color:#fff}
+.burger{display:none;width:42px;height:42px;border:0;border-radius:12px;background:rgba(255,255,255,.1);cursor:pointer;position:relative}
+.burger span,.burger span::before,.burger span::after{position:absolute;left:11px;width:20px;height:2px;background:#fff;transition:.3s;content:""}
+.burger span{top:20px}.burger span::before{top:-6px;left:0}.burger span::after{top:6px;left:0}
+.burger[aria-expanded=true] span{background:transparent}
+.burger[aria-expanded=true] span::before{top:0;transform:rotate(45deg)}
+.burger[aria-expanded=true] span::after{top:0;transform:rotate(-45deg)}
+.hcta{padding:10px 16px;font-size:14px}
+@media(max-width:1120px) and (min-width:861px){.menu a{padding:8px 8px;font-size:13.5px}.hcta{display:none}}
+@media(max-width:860px){
+ .burger{display:block}.hcta{display:none}
+ .menu{position:fixed;left:0;right:0;top:0;padding:90px 6% 26px;flex-direction:column;align-items:stretch;background:var(--ink);transform:translateY(-110%);visibility:hidden;transition:transform .35s,visibility .35s;z-index:-1;box-shadow:0 20px 40px rgba(0,0,0,.4)}
+ .menu.open{transform:none;visibility:visible}
+ .menu a{font-size:17px;padding:13px 4px;border-bottom:1px solid rgba(255,255,255,.08)}
+}
+/* hero */
+.hero{position:relative;background:var(--ink);color:#fff;overflow:hidden;min-height:600px}
+.slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .9s,visibility .9s}
+.slide.on{opacity:1;visibility:visible;position:relative}
+.slide .bg{position:absolute;inset:0;transform:scale(1.15);transition:transform 6s ease-out}
+.slide.on .bg{transform:scale(1)}
+.s1 .bg{background:radial-gradient(900px 500px at 80% 40%,rgba(255,122,26,.35),transparent 60%),radial-gradient(600px 400px at 10% 90%,rgba(15,168,155,.25),transparent 60%),var(--ink)}
+.s2 .bg{background:radial-gradient(900px 500px at 75% 45%,rgba(15,168,155,.35),transparent 60%),radial-gradient(600px 400px at 15% 10%,rgba(255,160,77,.2),transparent 60%),#1a1712}
+.s3 .bg{background:radial-gradient(900px 500px at 78% 40%,rgba(255,200,60,.33),transparent 60%),radial-gradient(600px 400px at 10% 80%,rgba(255,122,26,.25),transparent 60%),#14161b}
+.hin{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;padding:70px 0 90px;min-height:600px}
+.tag{display:inline-block;background:rgba(255,122,26,.16);color:var(--org2);border:1px solid rgba(255,122,26,.4);padding:6px 14px;border-radius:999px;font-size:13px;font-weight:600;margin-bottom:18px}
+.hero h1{color:#fff;font-size:clamp(34px,5vw,56px);margin-bottom:16px}
+.hero h1 em{font-style:normal;color:var(--org)}
+.hero p.lead{color:#c9ccd3;font-size:18px;max-width:520px;margin-bottom:28px}
+.hbtn{display:flex;gap:12px;flex-wrap:wrap}
+.txt>*{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}
+.slide.on .txt>*{opacity:1;transform:none}
+.slide.on .txt>*:nth-child(2){transition-delay:.12s}.slide.on .txt>*:nth-child(3){transition-delay:.24s}.slide.on .txt>*:nth-child(4){transition-delay:.36s}
+.vis{position:relative;height:420px;opacity:0;transform:translateX(40px) scale(.96);transition:opacity 1s .2s,transform 1s .2s cubic-bezier(.2,.8,.2,1)}
+.slide.on .vis{opacity:1;transform:none}
+.hph{position:absolute;inset:0 0 0 30px;border-radius:26px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.12)}
+.hph img{width:100%;height:100%;object-fit:cover}
+.hph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.35))}
+.fcard{position:absolute;z-index:2;background:rgba(255,255,255,.95);color:var(--ink);border-radius:16px;padding:12px 16px;box-shadow:0 18px 40px rgba(0,0,0,.35);font-size:13px;animation:bob 4s ease-in-out infinite}
+.fcard b{display:block;font-family:Sora;font-size:18px;color:var(--org)}
+@keyframes bob{50%{transform:translateY(-9px)}}
+.harr{position:absolute;bottom:26px;right:4%;display:flex;gap:10px;z-index:5}
+.harr button{width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;font-size:22px;cursor:pointer}
+.dots{position:absolute;bottom:42px;left:4%;display:flex;gap:8px;z-index:5}
+.dots button{width:38px;height:4px;border:0;border-radius:4px;background:rgba(255,255,255,.25);cursor:pointer;position:relative;overflow:hidden;padding:0}
+.dots button.on::after{content:"";position:absolute;inset:0;background:var(--org);animation:prog 6s linear forwards}
+@keyframes prog{from{transform:translateX(-100%)}to{transform:none}}
+@media(max-width:860px){.hin{grid-template-columns:1fr;padding:46px 0 100px;gap:26px}.vis{height:280px}.hph{inset:0 0 0 14px}.hero,.hin{min-height:0}}
+/* strip */
+.strip{background:var(--org);color:#fff;overflow:hidden;white-space:nowrap;padding:12px 0;font-weight:600;font-size:14px}
+.strip div{display:inline-block;animation:mar 30s linear infinite}
+.strip span{margin:0 26px}
+@keyframes mar{to{transform:translateX(-50%)}}
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:34px;position:relative;z-index:3}
+.stat{background:#fff;border-radius:var(--r);padding:22px;box-shadow:0 14px 40px rgba(20,20,30,.12);text-align:center}
+.stat b{font-family:Sora;font-size:32px;color:var(--ink);display:block}
+.stat span{color:var(--mut);font-size:14px}
+@media(max-width:760px){.stats{grid-template-columns:1fr 1fr}}
+section{padding:90px 0}
+.sh{text-align:center;max-width:680px;margin:0 auto 42px}
+.sh .k{color:var(--org);font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:12.5px}
+.sh h2{font-size:clamp(28px,3.6vw,40px);margin:8px 0 12px}
+.sh p{color:var(--mut)}
+/* why */
+.why{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.wc{background:var(--sand);border-radius:var(--r);padding:26px;border:1px solid transparent;transition:transform .3s,box-shadow .3s,border-color .3s}
+.wc:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(0,0,0,.08);border-color:var(--org2)}
+.wc .ic{width:52px;height:52px;border-radius:14px;background:var(--ink);display:grid;place-items:center;margin-bottom:16px;transition:transform .3s}
+.wc:hover .ic{transform:rotate(-8deg) scale(1.05)}
+.wc h3{font-size:18px;margin-bottom:6px}
+.wc p{color:var(--mut);font-size:14.5px}
+@media(max-width:980px){.why{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.why{grid-template-columns:1fr}}
+/* shop */
+#shop{background:var(--sand)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:14px}
+.tabs button{border:1px solid var(--sand2);background:#fff;padding:10px 16px;border-radius:999px;font-weight:600;font-size:14px;cursor:pointer;color:var(--txt);transition:.25s}
+.tabs button.on,.tabs button:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+.note{text-align:center;color:var(--mut);font-size:13px;margin-bottom:28px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+@media(max-width:1060px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:780px){.grid{grid-template-columns:1fr 1fr;gap:12px}}
+@media(max-width:340px){.grid{grid-template-columns:1fr}}
+@media(max-width:560px){.pact{flex-direction:column}.pb{padding:12px}.pb h3{font-size:14px}.pb .spec{font-size:12px}.price b{font-size:18px}.pb .cat{font-size:10.5px}.badge{font-size:10.5px}}
+.pc{background:#fff;border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:transform .3s,box-shadow .3s;animation:fadeUp .5s both}
+.pc:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(0,0,0,.1)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.pimg{position:relative;aspect-ratio:4/3;display:grid;place-items:center;overflow:hidden}
+.pimg img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.pc:hover .pimg img{transform:scale(1.06)}
+.badge{position:absolute;top:10px;left:10px;background:var(--org);color:#fff;font-size:11.5px;font-weight:700;padding:4px 10px;border-radius:999px}
+.badge.t{background:var(--teal)}
+.pb{padding:14px 16px 16px;display:flex;flex-direction:column;flex:1}
+.pb .cat{font-size:11.5px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em;font-weight:600}
+.pb h3{font-size:15.5px;margin:4px 0 4px;font-family:Inter;font-weight:700}
+.pb .spec{font-size:13px;color:var(--mut);margin-bottom:10px}
+.price{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.price b{font-family:Sora;font-size:21px;color:var(--ink)}
+.price s{color:#a2a5ac;font-size:13.5px}
+.lb{font-size:12.5px;color:var(--teal);font-weight:600;margin:2px 0 12px}
+.pact{display:flex;gap:8px;margin-top:auto}
+.pact a,.pact button{flex:1;justify-content:center;padding:9px 10px;font-size:13px}
+.addq{background:var(--sand);color:var(--ink);border:1px solid var(--sand2)}
+.addq.in{background:var(--teal2);border-color:var(--teal);color:#0b6b63}
+/* quote bar */
+.qbar{position:fixed;left:50%;bottom:18px;transform:translate(-50%,140%);background:var(--ink);color:#fff;border-radius:999px;padding:8px 8px 8px 20px;display:flex;align-items:center;gap:14px;z-index:60;box-shadow:0 18px 40px rgba(0,0,0,.35);transition:transform .4s cubic-bezier(.2,.8,.2,1);max-width:92%;font-size:14px}
+.qbar.show{transform:translate(-50%,0)}
+.qbar .btn{padding:10px 16px;font-size:13.5px;white-space:nowrap}
+/* deals */
+.deal{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;background:var(--ink);color:#fff;border-radius:28px;padding:44px;position:relative;overflow:hidden}
+.deal::before{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(255,122,26,.4),transparent 70%);right:-120px;top:-140px}
+.deal h2{color:#fff;font-size:clamp(26px,3.4vw,38px);margin:10px 0 12px;position:relative}
+.deal p{color:#c9ccd3;position:relative}
+.cd{display:flex;gap:10px;margin:22px 0 26px;position:relative}
+.cd div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:14px;padding:10px 14px;text-align:center;min-width:68px}
+.cd b{font-family:Sora;font-size:26px;display:block}
+.cd span{font-size:11.5px;color:#b9bcc4;text-transform:uppercase}
+.packs{display:grid;gap:12px;position:relative}
+.pk{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:16px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px;transition:.3s}
+.pk:hover{background:rgba(255,255,255,.12);transform:translateX(4px)}
+.pk h4{color:#fff;font-size:15.5px}
+.pk small{color:#b9bcc4;font-size:12.5px}
+.pk b{font-family:Sora;color:var(--org2);font-size:20px;white-space:nowrap}
+@media(max-width:860px){.deal{grid-template-columns:1fr;padding:30px 22px}}
+/* layby */
+.lay{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center}
+.calc{background:var(--sand);border-radius:24px;padding:30px}
+.calc label{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}
+.calc select,.calc input[type=range]{width:100%}
+.calc select{padding:12px;border-radius:12px;border:1px solid var(--sand2);font:inherit;background:#fff}
+.calc input[type=range]{accent-color:var(--org)}
+.res{margin-top:20px;background:#fff;border-radius:16px;padding:18px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.res div span{display:block;font-size:12.5px;color:var(--mut)}
+.res div b{font-family:Sora;font-size:22px;color:var(--ink)}
+.res .big b{color:var(--org);font-size:28px}
+.steps{display:grid;gap:14px;margin-top:20px}
+.st{display:flex;gap:14px;align-items:flex-start}
+.st i{flex:none;width:34px;height:34px;border-radius:50%;background:var(--org);color:#fff;font-style:normal;font-weight:700;display:grid;place-items:center}
+.st p{color:var(--mut);font-size:14.5px}.st h4{font-size:16px}
+@media(max-width:860px){.lay{grid-template-columns:1fr}}
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:170px;gap:14px;grid-auto-flow:dense}
+.gi{border-radius:18px;overflow:hidden;position:relative;display:grid;place-items:center}
+.gi{background:var(--sand)}.gi img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.gi:hover img{transform:scale(1.08)}
+.gi.w{grid-column:span 2}.gi.t{grid-row:span 2}
+.gi span{position:absolute;left:12px;bottom:12px;background:rgba(21,23,28,.6);backdrop-filter:blur(6px);color:#fff;font-size:12.5px;padding:5px 12px;border-radius:999px}
+@media(max-width:760px){.gal{grid-template-columns:1fr 1fr;grid-auto-rows:140px}}
+/* reviews */
+#reviews{background:var(--sand)}
+.revs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.rv-c{background:#fff;border-radius:var(--r);padding:24px}
+.stars{color:#f5a623;letter-spacing:2px;margin-bottom:8px}
+.rv-c p{font-size:15px;margin-bottom:14px}
+.who{display:flex;align-items:center;gap:10px;font-size:14px}
+.who i{width:38px;height:38px;border-radius:50%;background:var(--ink);color:#fff;font-style:normal;display:grid;place-items:center;font-weight:700}
+.who small{display:block;color:var(--mut);font-size:12px}
+.sample{display:inline-block;font-size:11px;background:var(--sand2);color:var(--mut);padding:2px 8px;border-radius:999px;margin-bottom:10px;font-weight:600}
+@media(max-width:860px){.revs{grid-template-columns:1fr}}
+/* branches */
+.br{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.bl{display:grid;gap:12px}
+.b1{border:1px solid var(--sand2);border-radius:16px;padding:16px 18px;display:flex;gap:14px;transition:.3s;cursor:pointer}
+.b1:hover,.b1.on{border-color:var(--org);background:#fff8f2}
+.b1 .pin{flex:none;width:40px;height:40px;border-radius:12px;background:var(--teal2);display:grid;place-items:center}
+.b1 h4{font-size:15.5px}.b1 p{font-size:13.5px;color:var(--mut)}
+.map{border-radius:22px;overflow:hidden;min-height:360px;background:var(--sand)}
+.map iframe{width:100%;height:100%;min-height:360px;border:0}
+@media(max-width:860px){.br{grid-template-columns:1fr}}
+/* contact */
+#contact{background:var(--ink);color:#fff}
+#contact .sh h2{color:#fff}#contact .sh p{color:#b9bcc4}
+.cf{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+form{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:22px;padding:28px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+form .full{grid-column:1/-1}
+form label{font-size:13px;color:#c9ccd3;font-weight:600;display:block;margin-bottom:6px}
+form input,form select,form textarea{width:100%;padding:12px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#fff;font:inherit}
+form select option{color:#000}
+form textarea{min-height:100px;resize:vertical}
+.ok{display:none;background:rgba(15,168,155,.2);border:1px solid var(--teal);padding:12px;border-radius:12px;font-size:14px}
+.ok.show{display:block;animation:fadeUp .5s}
+.ci{display:grid;gap:14px;align-content:start}
+.ci>a,.ci>div{display:flex;gap:14px;align-items:center;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:16px;transition:.3s}
+.ci>a:hover{border-color:var(--org)}
+.ci span{color:#b9bcc4;font-size:13px;display:block}
+@media(max-width:860px){.cf{grid-template-columns:1fr}form{grid-template-columns:1fr}}
+/* faq */
+.faq{max-width:820px;margin:auto;display:grid;gap:12px}
+details{border:1px solid var(--sand2);border-radius:16px;padding:4px 20px;background:#fff;transition:.3s}
+details[open]{border-color:var(--org);box-shadow:0 10px 30px rgba(0,0,0,.06)}
+summary{cursor:pointer;list-style:none;font-weight:600;padding:16px 0;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:24px;line-height:1;color:var(--org);transition:transform .3s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{padding:0 0 18px;color:var(--mut)}
+/* footer */
+footer{background:#0e0f13;color:#9ea2ab;padding:50px 0 30px;font-size:14px}
+.fg{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:26px;margin-bottom:30px}
+footer h4{color:#fff;font-size:15px;margin-bottom:12px}
+footer li{list-style:none;margin:6px 0}
+footer a:hover{color:var(--org2)}
+.fb{border-top:1px solid rgba(255,255,255,.08);padding-top:20px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px}
+.fb a{color:var(--org2)}
+@media(max-width:760px){.fg{grid-template-columns:1fr 1fr}}
+/* wa float */
+.wa{position:fixed;right:20px;bottom:20px;width:60px;height:60px;border-radius:50%;background:var(--wa);display:grid;place-items:center;z-index:70;box-shadow:0 10px 26px rgba(37,211,102,.5)}
+.wa::before{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--wa);animation:pulse 2s infinite}
+@keyframes pulse{to{transform:scale(1.6);opacity:0}}
+.qbar.show~.wa{bottom:90px}
+/* reveal */
+.rv{opacity:0;transform:translateY(34px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv,.txt>*,.vis{opacity:1!important;transform:none!important}}
+</style>
+</head>
+<body>
+
+<div class="demo"><span data-i18n="demo">Demo website – fictional business created by Jinhai Group. Prices are indicative of the Harare market.</span> <a href="https://wa.me/263782252140?text=Hello%20Jinhai%20Group%2C%20I%20want%20a%20website%20like%20the%20appliance%20store%20demo" target="_blank" rel="noopener" data-i18n="demoCta">Want a site like this?</a></div>
+
+<header id="hdr">
+ <div class="wrap nav">
+  <a href="#top" class="logo" aria-label="Mhuri Home & Electric">
+   <span class="mk"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M3 12 12 4l9 8v8H3z" fill="#fff" opacity=".25"/><path d="M13 7l-4 7h3.5l-2 6 6-8h-3.5l2-5z" fill="#fff"/></svg></span>
+   <span>Mhuri<small>Home &amp; Electric</small></span>
+  </a>
+  <nav class="menu" id="menu">
+   <a href="#shop" data-i18n="nShop">Shop</a>
+   <a href="#deals" data-i18n="nDeals">Deals</a>
+   <a href="#layby" data-i18n="nLay">Lay-by</a>
+   <a href="#branches" data-i18n="nBr">Branches</a>
+   <a href="#faq" data-i18n="nFaq">FAQ</a>
+   <a href="#contact" data-i18n="nCon">Contact</a>
+  </nav>
+  <div class="right">
+   <div class="lang" role="group" aria-label="Language"><button data-l="en">EN</button><button data-l="fr">FR</button></div>
+   <a href="#contact" class="btn btn-o hcta" data-i18n="hCta">Get a quote</a>
+   <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span></button>
+  </div>
+ </div>
+</header>
+
+<main id="top">
+<section class="hero" style="padding:0" aria-roledescription="carousel">
+ <div class="slide s1 on"><div class="bg"></div>
+  <div class="wrap hin">
+   <div class="txt">
+    <span class="tag" data-i18n="s1tag">New stock just landed in Harare</span>
+    <h1 data-i18n-html="s1h">Your home, <em>fully equipped</em>, at fair US$ prices</h1>
+    <p class="lead" data-i18n="s1p">Fridges, stoves, TVs, washing machines and solar backup – with free delivery in Harare and lay-by from 10% deposit.</p>
+    <div class="hbtn"><a href="#shop" class="btn btn-o" data-i18n="s1b1">Browse products</a><a href="#layby" class="btn btn-g" data-i18n="s1b2">How lay-by works</a></div>
+   </div>
+   <div class="vis" id="v1"></div>
+  </div>
+ </div>
+ <div class="slide s2"><div class="bg"></div>
+  <div class="wrap hin">
+   <div class="txt">
+    <span class="tag" data-i18n="s2tag">Furniture made to last</span>
+    <h1 data-i18n-html="s2h">Lounge, dining &amp; bedroom suites <em>that feel like home</em></h1>
+    <p class="lead" data-i18n="s2p">Solid timber, quality fabrics and modern designs. Visit our showroom or order on WhatsApp – we deliver and assemble.</p>
+    <div class="hbtn"><a href="#shop" class="btn btn-o" data-cat="lounge" data-i18n="s2b1">See furniture</a><a href="#branches" class="btn btn-g" data-i18n="s2b2">Visit a showroom</a></div>
+   </div>
+   <div class="vis" id="v2"></div>
+  </div>
+ </div>
+ <div class="slide s3"><div class="bg"></div>
+  <div class="wrap hin">
+   <div class="txt">
+    <span class="tag" data-i18n="s3tag">Beat load-shedding</span>
+    <h1 data-i18n-html="s3h">Solar backup kits <em>installed for you</em></h1>
+    <p class="lead" data-i18n="s3p">Keep your fridge, lights and TV running during ZESA cuts. Complete kits with inverter, battery and installation.</p>
+    <div class="hbtn"><a href="#shop" class="btn btn-o" data-cat="solar" data-i18n="s3b1">View solar kits</a><a href="#contact" class="btn btn-g" data-i18n="s3b2">Free home assessment</a></div>
+   </div>
+   <div class="vis" id="v3"></div>
+  </div>
+ </div>
+ <div class="dots" id="dots"></div>
+ <div class="harr"><button id="prev" aria-label="Previous slide">‹</button><button id="next" aria-label="Next slide">›</button></div>
+</section>
+
+<div class="strip" aria-hidden="true"><div id="strip"></div></div>
+
+<div class="wrap stats">
+ <div class="stat rv"><b data-count="12" data-suf="+">0</b><span data-i18n="st1">years in Zimbabwe</span></div>
+ <div class="stat rv"><b data-count="18000" data-suf="+">0</b><span data-i18n="st2">happy households</span></div>
+ <div class="stat rv"><b data-count="3">0</b><span data-i18n="st3">showrooms</span></div>
+ <div class="stat rv"><b data-count="48" data-suf="h">0</b><span data-i18n="st4">delivery in Harare</span></div>
+</div>
+
+<section>
+ <div class="wrap">
+  <div class="sh rv"><span class="k" data-i18n="whyK">Why Mhuri</span><h2 data-i18n="whyH">Shopping made simple and safe</h2><p data-i18n="whyP">Everything a family needs to buy big items with confidence.</p></div>
+  <div class="why">
+   <div class="wc rv"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ff7a1a" stroke-width="2"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg></div><h3 data-i18n="w1h">Free delivery</h3><p data-i18n="w1p">Free in Harare and Chitungwiza for orders over US$300. Countrywide delivery available.</p></div>
+   <div class="wc rv"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ff7a1a" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/></svg></div><h3 data-i18n="w2h">Lay-by &amp; easy pay</h3><p data-i18n="w2p">Reserve with 10% and pay weekly. Cash US$, ZiG, EcoCash, InnBucks or card.</p></div>
+   <div class="wc rv"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ff7a1a" stroke-width="2"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="m9 12 2 2 4-4"/></svg></div><h3 data-i18n="w3h">Real warranty</h3><p data-i18n="w3p">12 to 24 months on appliances, with our own repair team in Harare.</p></div>
+   <div class="wc rv"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="#ff7a1a"><path d="M12 2a10 10 0 0 0-8.7 15l-1.3 5 5.1-1.3A10 10 0 1 0 12 2z"/></svg></div><h3 data-i18n="w4h">Order on WhatsApp</h3><p data-i18n="w4p">Ask a question, get photos and order without leaving your phone.</p></div>
+  </div>
+ </div>
+</section>
+
+<section id="shop">
+ <div class="wrap">
+  <div class="sh rv"><span class="k" data-i18n="shopK">Our products</span><h2 data-i18n="shopH">Appliances &amp; furniture</h2><p data-i18n="shopP">Tap “Add to quote” on several items and send your full list on WhatsApp in one message.</p></div>
+  <div class="tabs" id="tabs" role="tablist"></div>
+  <p class="note" data-i18n="priceNote">Prices in US$, VAT included – indicative of the Harare market, December 2026.</p>
+  <div class="grid" id="grid"></div>
+ </div>
+</section>
+
+<section id="deals">
+ <div class="wrap">
+  <div class="deal rv">
+   <div>
+    <span class="tag" data-i18n="dTag">Festive season deals</span>
+    <h2 data-i18n="dH">Combo packs: save up to US$180</h2>
+    <p data-i18n="dP">Moving in, getting married or starting fresh? Our packs bundle the essentials at a better price. Offer ends in:</p>
+    <div class="cd" id="cd"><div><b>0</b><span data-i18n="cdD">days</span></div><div><b>0</b><span data-i18n="cdH">hrs</span></div><div><b>0</b><span data-i18n="cdM">min</span></div><div><b>0</b><span data-i18n="cdS">sec</span></div></div>
+    <a class="btn btn-o" id="dealWa" target="_blank" rel="noopener" data-i18n="dBtn">Ask about a pack</a>
+   </div>
+   <div class="packs" id="packs"></div>
+  </div>
+ </div>
+</section>
+
+<section id="layby">
+ <div class="wrap lay">
+  <div class="rv">
+   <div class="sh" style="text-align:left;margin:0"><span class="k" data-i18n="lK">Lay-by calculator</span><h2 data-i18n="lH">Take it home step by step</h2><p data-i18n="lP">Choose a product, your deposit and how many weeks you need. We keep the item for you until it's fully paid.</p></div>
+   <div class="steps">
+    <div class="st"><i>1</i><div><h4 data-i18n="l1h">Pay a 10% deposit</h4><p data-i18n="l1p">In store, by EcoCash or bank transfer. The item is reserved in your name.</p></div></div>
+    <div class="st"><i>2</i><div><h4 data-i18n="l2h">Pay weekly or monthly</h4><p data-i18n="l2p">Up to 3 months, no interest. We send a WhatsApp receipt after each payment.</p></div></div>
+    <div class="st"><i>3</i><div><h4 data-i18n="l3h">We deliver</h4><p data-i18n="l3p">Once the balance is paid, delivery is free in Harare and Chitungwiza.</p></div></div>
+   </div>
+  </div>
+  <div class="calc rv">
+   <label for="lp" data-i18n="cP">Product</label><select id="lp"></select>
+   <label for="ld"><span data-i18n="cD">Deposit</span>: <b id="ldv">10%</b></label><input type="range" id="ld" min="10" max="50" step="5" value="10">
+   <label for="lw"><span data-i18n="cW">Weeks</span>: <b id="lwv">8</b></label><input type="range" id="lw" min="2" max="12" value="8">
+   <div class="res">
+    <div><span data-i18n="cDep">Deposit today</span><b id="rd">$0</b></div>
+    <div class="big"><span data-i18n="cWeek">Per week</span><b id="rw">$0</b></div>
+    <div style="grid-column:1/-1"><span data-i18n="cTot">Total (no interest)</span><b id="rt">$0</b></div>
+   </div>
+   <a class="btn btn-w" id="lwa" target="_blank" rel="noopener" style="margin-top:16px;width:100%;justify-content:center" data-i18n="cBtn">Reserve on WhatsApp</a>
+  </div>
+ </div>
+</section>
+
+<section style="padding-top:0">
+ <div class="wrap">
+  <div class="sh rv"><span class="k" data-i18n="gK">Showroom</span><h2 data-i18n="gH">Come and see before you buy</h2></div>
+  <div class="gal" id="gal"></div>
+ </div>
+</section>
+
+<section id="reviews">
+ <div class="wrap">
+  <div class="sh rv"><span class="k" data-i18n="rK">Customers</span><h2 data-i18n="rH">What families say</h2></div>
+  <div class="revs">
+   <div class="rv-c rv"><span class="sample" data-i18n="smp">Sample review</span><div class="stars">★★★★★</div><p data-i18n="r1">“Bought a fridge and a stove on lay-by. Paid every Friday by EcoCash and they delivered to Mabvuku two days after the last payment.”</p><div class="who"><i>T</i><div>Tendai M.<small>Harare</small></div></div></div>
+   <div class="rv-c rv"><span class="sample" data-i18n="smp">Sample review</span><div class="stars">★★★★★</div><p data-i18n="r2">“The solar kit changed everything. During ZESA cuts our fridge and lights keep running. The installers were clean and on time.”</p><div class="who"><i>R</i><div>Rumbi C.<small>Chitungwiza</small></div></div></div>
+   <div class="rv-c rv"><span class="sample" data-i18n="smp">Sample review</span><div class="stars">★★★★☆</div><p data-i18n="r3">“Ordered a lounge suite on WhatsApp from Bulawayo, got photos of the real fabric before paying. Very good service.”</p><div class="who"><i>S</i><div>Sipho N.<small>Bulawayo</small></div></div></div>
+  </div>
+ </div>
+</section>
+
+<section id="branches">
+ <div class="wrap">
+  <div class="sh rv"><span class="k" data-i18n="bK">Branches</span><h2 data-i18n="bH">3 showrooms near you</h2><p data-i18n="bP">Sample addresses for this demo.</p></div>
+  <div class="br">
+   <div class="bl" id="bl"></div>
+   <div class="map rv"><iframe id="map" title="Map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Harare%20CBD&output=embed"></iframe></div>
+  </div>
+ </div>
+</section>
+
+<section id="faq">
+ <div class="wrap">
+  <div class="sh rv"><span class="k">FAQ</span><h2 data-i18n="fH">Questions we often get</h2></div>
+  <div class="faq" id="faqs"></div>
+ </div>
+</section>
+
+<section id="contact">
+ <div class="wrap">
+  <div class="sh rv"><span class="k" data-i18n="cK">Contact</span><h2 data-i18n="cH">Ask for a quote or a delivery date</h2><p data-i18n="cPp">We reply within 1 hour during shop hours (Mon–Sat, 8:00–17:30).</p></div>
+  <div class="cf">
+   <form name="quote" method="POST" data-netlify="true" netlify-honeypot="bot-field" id="qform" class="rv">
+    <input type="hidden" name="form-name" value="quote">
+    <p hidden><label>Don't fill: <input name="bot-field"></label></p>
+    <div><label for="fn" data-i18n="fName">Your name</label><input id="fn" name="name" required></div>
+    <div><label for="fp" data-i18n="fPhone">Phone / WhatsApp</label><input id="fp" name="phone" type="tel" required></div>
+    <div class="full"><label for="fi" data-i18n="fInt">I'm interested in</label><select id="fi" name="interest"><option data-i18n="o1">Appliances</option><option data-i18n="o2">Furniture</option><option data-i18n="o3">Solar backup kit</option><option data-i18n="o4">Lay-by</option></select></div>
+    <div class="full"><label for="fm" data-i18n="fMsg">Message</label><textarea id="fm" name="message" data-i18n-ph="fMsgPh" placeholder="E.g. 2-door fridge + 4-plate stove, delivery to Borrowdale"></textarea></div>
+    <div class="full"><button class="btn btn-o" type="submit" data-i18n="fSend">Send my request</button></div>
+    <div class="full ok" id="ok" data-i18n="fOk">Thank you! This is a demo, so no real order was placed – on a live site the shop would call you back.</div>
+   </form>
+   <div class="ci rv">
+    <a href="https://wa.me/263770000000" target="_blank" rel="noopener"><svg width="34" height="34" viewBox="0 0 24 24" fill="#25d366"><path d="M12 2a10 10 0 0 0-8.7 15l-1.3 5 5.1-1.3A10 10 0 1 0 12 2z"/></svg><div><span>WhatsApp</span>+263 77 000 0000 <small style="color:#888">(sample)</small></div></a>
+    <a href="tel:+263242000000"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#ffa04d" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><div><span data-i18n="call">Call</span>+263 242 000 000 <small style="color:#888">(sample)</small></div></a>
+    <div><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#ffa04d" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><span data-i18n="hrs">Opening hours</span><span style="color:#fff;font-size:14px" data-i18n="hrsV">Mon–Fri 8:00–17:30 · Sat 8:00–14:00</span></div></div>
+    <div><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#ffa04d" stroke-width="2"><rect x="2" y="6" width="20" height="13" rx="2"/><path d="M2 10h20"/></svg><div><span data-i18n="pay">We accept</span><span style="color:#fff;font-size:14px">US$ cash · ZiG · EcoCash · InnBucks · Visa/Mastercard</span></div></div>
+   </div>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <div class="fg">
+   <div><a class="logo" href="#top" style="margin-bottom:12px"><span class="mk"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M13 7l-4 7h3.5l-2 6 6-8h-3.5l2-5z" fill="#fff"/></svg></span><span>Mhuri<small>Home &amp; Electric</small></span></a><p data-i18n="fAbout">Fictional appliance and furniture store created as a demo by Jinhai Group.</p></div>
+   <div><h4 data-i18n="nShop">Shop</h4><ul><li><a href="#shop" data-cat="fridge" data-i18n="c_fridge">Fridges &amp; freezers</a></li><li><a href="#shop" data-cat="cook" data-i18n="c_cook">Cooking</a></li><li><a href="#shop" data-cat="tv" data-i18n="c_tv">TV &amp; audio</a></li><li><a href="#shop" data-cat="solar" data-i18n="c_solar">Solar backup</a></li></ul></div>
+   <div><h4 data-i18n="fFurn">Furniture</h4><ul><li><a href="#shop" data-cat="lounge" data-i18n="c_lounge">Lounge</a></li><li><a href="#shop" data-cat="dining" data-i18n="c_dining">Dining</a></li><li><a href="#shop" data-cat="bed" data-i18n="c_bed">Bedroom</a></li></ul></div>
+   <div><h4 data-i18n="fHelp">Help</h4><ul><li><a href="#layby" data-i18n="nLay">Lay-by</a></li><li><a href="#faq">FAQ</a></li><li><a href="#contact" data-i18n="nCon">Contact</a></li></ul></div>
+  </div>
+  <div class="fb"><span>© 2026 Mhuri Home &amp; Electric – <span data-i18n="fDemo">demo, fictional business</span></span><span>Photos: <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a> · </span><span data-i18n-html="fBy">Website by <a href="https://jinhaigrp.com" target="_blank" rel="noopener">Jinhai Group</a></span></div>
+ </div>
+</footer>
+
+<div class="qbar" id="qbar" role="status"><span id="qtxt">0 items</span><a class="btn btn-w" id="qsend" target="_blank" rel="noopener" data-i18n="qSend">Send list on WhatsApp</a></div>
+<a class="wa" id="waf" href="https://wa.me/263770000000" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.7 15l-1.3 5 5.1-1.3A10 10 0 1 0 12 2zm5.3 13.7c-.2.6-1.3 1.2-1.8 1.2s-1 .3-3.4-.7a11 11 0 0 1-4.3-3.9c-.3-.5-1-1.5-1-2.8s.7-2 1-2.3c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1 2.2 1.4 2.5 1.5.3.2.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.1.1.7-.1 1.3z"/></svg></a>
+
+<script>
+const WA='263770000000';
+/* ---------- product illustrations (simple SVG) ---------- */
+const ART={
+ fridge:(c)=>`<svg viewBox="0 0 100 140"><rect x="22" y="6" width="56" height="128" rx="8" fill="${c}"/><rect x="22" y="6" width="56" height="48" rx="8" fill="#fff" opacity=".18"/><line x1="22" y1="54" x2="78" y2="54" stroke="#0003" stroke-width="2"/><rect x="66" y="18" width="4" height="22" rx="2" fill="#fff9"/><rect x="66" y="64" width="4" height="34" rx="2" fill="#fff9"/><rect x="30" y="62" width="14" height="20" rx="3" fill="#fff4"/></svg>`,
+ sbs:(c)=>`<svg viewBox="0 0 120 140"><rect x="10" y="6" width="100" height="128" rx="8" fill="${c}"/><line x1="60" y1="6" x2="60" y2="134" stroke="#0004" stroke-width="2"/><rect x="52" y="40" width="4" height="40" rx="2" fill="#fff9"/><rect x="64" y="40" width="4" height="40" rx="2" fill="#fff9"/><rect x="20" y="22" width="22" height="26" rx="4" fill="#fff4"/><rect x="24" y="27" width="14" height="4" rx="2" fill="#fff8"/></svg>`,
+ freezer:(c)=>`<svg viewBox="0 0 140 100"><rect x="10" y="30" width="120" height="64" rx="8" fill="${c}"/><rect x="6" y="22" width="128" height="14" rx="6" fill="#fff" opacity=".25"/><rect x="58" y="40" width="24" height="5" rx="2.5" fill="#fff9"/></svg>`,
+ stove:(c)=>`<svg viewBox="0 0 100 130"><rect x="14" y="20" width="72" height="106" rx="6" fill="${c}"/><rect x="14" y="8" width="72" height="16" rx="4" fill="#fff3"/><circle cx="32" cy="16" r="3" fill="#fff9"/><circle cx="44" cy="16" r="3" fill="#fff9"/><circle cx="56" cy="16" r="3" fill="#fff9"/><circle cx="68" cy="16" r="3" fill="#fff9"/><rect x="24" y="46" width="52" height="50" rx="5" fill="#0005"/><rect x="28" y="50" width="44" height="42" rx="4" fill="#ffa04d55"/><rect x="30" y="34" width="40" height="4" rx="2" fill="#fff9"/></svg>`,
+ micro:(c)=>`<svg viewBox="0 0 140 100"><rect x="10" y="18" width="120" height="70" rx="8" fill="${c}"/><rect x="20" y="28" width="74" height="50" rx="5" fill="#0005"/><rect x="102" y="30" width="20" height="10" rx="2" fill="#fff6"/><circle cx="112" cy="54" r="5" fill="#fff8"/><circle cx="112" cy="70" r="5" fill="#fff8"/></svg>`,
+ tv:(c)=>`<svg viewBox="0 0 150 110"><rect x="6" y="8" width="138" height="80" rx="5" fill="#15171c"/><rect x="11" y="13" width="128" height="70" rx="3" fill="${c}"/><path d="M11 70 50 40l25 22 20-14 44 32v3H11z" fill="#fff3"/><circle cx="110" cy="32" r="9" fill="#fff5"/><rect x="66" y="88" width="18" height="10" fill="#15171c"/><rect x="45" y="97" width="60" height="5" rx="2.5" fill="#15171c"/></svg>`,
+ sound:(c)=>`<svg viewBox="0 0 150 90"><rect x="6" y="40" width="138" height="26" rx="13" fill="${c}"/><circle cx="30" cy="53" r="7" fill="#fff5"/><circle cx="120" cy="53" r="7" fill="#fff5"/><rect x="58" y="49" width="34" height="8" rx="4" fill="#fff4"/></svg>`,
+ washer:(c)=>`<svg viewBox="0 0 100 120"><rect x="12" y="8" width="76" height="106" rx="8" fill="${c}"/><rect x="12" y="8" width="76" height="22" rx="8" fill="#fff3"/><circle cx="50" cy="70" r="28" fill="#0004"/><circle cx="50" cy="70" r="20" fill="#9fe3dc66"/><circle cx="72" cy="19" r="4" fill="#fff9"/><rect x="22" y="16" width="26" height="6" rx="3" fill="#fff8"/></svg>`,
+ solar:(c)=>`<svg viewBox="0 0 150 110"><g transform="skewX(-12)"><rect x="34" y="10" width="96" height="56" rx="4" fill="${c}"/><g stroke="#fff6" stroke-width="2"><line x1="66" y1="10" x2="66" y2="66"/><line x1="98" y1="10" x2="98" y2="66"/><line x1="34" y1="38" x2="130" y2="38"/></g></g><rect x="88" y="72" width="44" height="30" rx="5" fill="#15171c"/><rect x="94" y="78" width="16" height="8" rx="2" fill="#9fe3dc"/><circle cx="122" cy="82" r="3" fill="#ffa04d"/><rect x="20" y="78" width="54" height="24" rx="4" fill="#2b2d33"/><rect x="26" y="74" width="8" height="5" fill="#2b2d33"/><rect x="60" y="74" width="8" height="5" fill="#2b2d33"/></svg>`,
+ sofa:(c)=>`<svg viewBox="0 0 150 100"><rect x="18" y="20" width="114" height="42" rx="12" fill="${c}"/><rect x="6" y="40" width="26" height="44" rx="10" fill="${c}"/><rect x="118" y="40" width="26" height="44" rx="10" fill="${c}"/><rect x="28" y="52" width="94" height="28" rx="8" fill="${c}"/><rect x="28" y="52" width="94" height="10" rx="5" fill="#fff3"/><line x1="75" y1="52" x2="75" y2="80" stroke="#0002" stroke-width="2"/><rect x="16" y="84" width="6" height="10" fill="#3a2a1d"/><rect x="128" y="84" width="6" height="10" fill="#3a2a1d"/></svg>`,
+ corner:(c)=>`<svg viewBox="0 0 150 100"><rect x="8" y="18" width="134" height="34" rx="10" fill="${c}"/><rect x="8" y="40" width="96" height="40" rx="10" fill="${c}"/><rect x="100" y="40" width="42" height="56" rx="10" fill="${c}"/><rect x="14" y="44" width="84" height="10" rx="5" fill="#fff3"/><rect x="106" y="44" width="30" height="10" rx="5" fill="#fff3"/></svg>`,
+ dining:(c)=>`<svg viewBox="0 0 150 110"><rect x="20" y="44" width="110" height="10" rx="4" fill="${c}"/><rect x="30" y="54" width="7" height="44" fill="${c}"/><rect x="113" y="54" width="7" height="44" fill="${c}"/><g fill="#2b2d33"><rect x="4" y="30" width="6" height="68" rx="2"/><rect x="4" y="62" width="20" height="6" rx="2"/><rect x="140" y="30" width="6" height="68" rx="2"/><rect x="126" y="62" width="20" height="6" rx="2"/></g><circle cx="58" cy="38" r="7" fill="#fff6"/><circle cx="92" cy="38" r="7" fill="#fff6"/><rect x="72" y="26" width="6" height="18" rx="3" fill="#ffa04d"/></svg>`,
+ bed:(c)=>`<svg viewBox="0 0 150 110"><rect x="10" y="14" width="130" height="40" rx="10" fill="${c}"/><rect x="10" y="50" width="130" height="38" rx="6" fill="#f4efe7"/><rect x="10" y="64" width="130" height="24" rx="4" fill="${c}" opacity=".7"/><rect x="24" y="38" width="44" height="16" rx="8" fill="#fff"/><rect x="82" y="38" width="44" height="16" rx="8" fill="#fff"/><rect x="14" y="88" width="6" height="12" fill="#3a2a1d"/><rect x="130" y="88" width="6" height="12" fill="#3a2a1d"/></svg>`,
+ wardrobe:(c)=>`<svg viewBox="0 0 110 140"><rect x="10" y="6" width="90" height="126" rx="6" fill="${c}"/><line x1="40" y1="6" x2="40" y2="132" stroke="#0003" stroke-width="2"/><line x1="70" y1="6" x2="70" y2="132" stroke="#0003" stroke-width="2"/><rect x="33" y="60" width="3" height="18" rx="1.5" fill="#fff9"/><rect x="44" y="60" width="3" height="18" rx="1.5" fill="#fff9"/><rect x="74" y="60" width="3" height="18" rx="1.5" fill="#fff9"/><rect x="46" y="14" width="18" height="40" rx="3" fill="#fff3"/></svg>`,
+ desk:(c)=>`<svg viewBox="0 0 150 110"><rect x="10" y="40" width="100" height="8" rx="3" fill="${c}"/><rect x="16" y="48" width="6" height="50" fill="${c}"/><rect x="70" y="48" width="36" height="30" rx="3" fill="${c}" opacity=".8"/><rect x="40" y="18" width="36" height="22" rx="3" fill="#15171c"/><rect x="43" y="21" width="30" height="16" fill="#9fe3dc"/><rect x="112" y="30" width="26" height="34" rx="8" fill="#2b2d33"/><rect x="110" y="62" width="30" height="8" rx="4" fill="#2b2d33"/><rect x="123" y="70" width="4" height="22" fill="#2b2d33"/><rect x="112" y="92" width="26" height="4" rx="2" fill="#2b2d33"/></svg>`,
+ tvstand:(c)=>`<svg viewBox="0 0 150 100"><rect x="8" y="56" width="134" height="30" rx="4" fill="${c}"/><line x1="52" y1="56" x2="52" y2="86" stroke="#0003" stroke-width="2"/><line x1="98" y1="56" x2="98" y2="86" stroke="#0003" stroke-width="2"/><rect x="34" y="10" width="82" height="44" rx="3" fill="#15171c"/><rect x="38" y="14" width="74" height="36" fill="#ffa04d66"/><rect x="14" y="86" width="6" height="8" fill="#3a2a1d"/><rect x="130" y="86" width="6" height="8" fill="#3a2a1d"/></svg>`
+};
+const U=(id,w)=>'https://images.unsplash.com/photo-'+id+'?auto=format&fit=crop&w='+w+'&q=70';
+const BG={fridge:'#e7f6f4',cook:'#fff1e6',tv:'#eceefe',laundry:'#e9f3ff',solar:'#fff7da',lounge:'#f6ece2',dining:'#f1ede6',bed:'#f4eef7',office:'#eef1ec'};
+/* ---------- catalogue (Harare indicative prices, US$) ---------- */
+const P=[
+ {id:1,img:'1484154218962-a197022b5858',cat:'fridge',art:'fridge',col:'#8d96a3',n:{en:'Combi fridge 347L with water dispenser',fr:'Frigo combiné 347 L avec distributeur d’eau'},s:{en:'A+ · frost free · black glass',fr:'A+ · sans givre · verre noir'},p:799,o:869,b:'hot'},
+ {id:2,img:'1540961403310-79825242906e',cat:'fridge',art:'fridge',col:'#c9ced6',n:{en:'Bar fridge 92L',fr:'Mini-frigo 92 L'},s:{en:'Compact · titanium silver',fr:'Compact · argent titane'},p:219},
+ {id:3,img:'1721613877687-c9099b698faa',cat:'fridge',art:'sbs',col:'#5d6673',n:{en:'Side-by-side fridge 601L',fr:'Frigo américain 601 L'},s:{en:'Inverter · water & ice · Wi-Fi',fr:'Inverter · eau et glaçons · Wi-Fi'},p:1890,o:2090},
+ {id:4,img:'1487560227971-981afbe1c020',cat:'fridge',art:'freezer',col:'#e1e5ea',n:{en:'Chest freezer 300L',fr:'Congélateur coffre 300 L'},s:{en:'Fridge/freezer mode · 15h cold during cuts',fr:'Mode frigo/congélo · 15 h de froid en coupure'},p:459,b:'new'},
+ {id:5,img:'1722888879060-ed9d1e88c2c7',cat:'cook',art:'stove',col:'#d8dce2',n:{en:'4-plate electric stove with oven',fr:'Cuisinière électrique 4 plaques avec four'},s:{en:'60 cm · grill · storage drawer',fr:'60 cm · gril · tiroir de rangement'},p:449,o:499,b:'hot'},
+ {id:6,img:'1778731525496-3e7bd4807e55',cat:'cook',art:'stove',col:'#3c4049',n:{en:'Gas/electric combo stove',fr:'Cuisinière mixte gaz/électrique'},s:{en:'3 gas + 1 electric · works during cuts',fr:'3 feux gaz + 1 électrique · marche en coupure'},p:529},
+ {id:7,img:'1585659722983-3a675dabf23d',cat:'cook',art:'micro',col:'#a7adb6',n:{en:'Microwave 25L',fr:'Micro-ondes 25 L'},s:{en:'900 W · digital · defrost',fr:'900 W · numérique · décongélation'},p:139},
+ {id:8,img:'1646861039459-fd9e3aabf3fb',cat:'tv',art:'tv',col:'#3f6fd8',n:{en:'43" smart TV Full HD',fr:'TV connectée 43" Full HD'},s:{en:'YouTube · Netflix · free-to-air',fr:'YouTube · Netflix · TNT'},p:369,b:'hot'},
+ {id:9,img:'1595935736128-db1f0a261263',cat:'tv',art:'tv',col:'#7b4fd8',n:{en:'55" 4K UHD smart TV',fr:'TV connectée 55" 4K UHD'},s:{en:'HDR · Dolby audio · voice remote',fr:'HDR · son Dolby · télécommande vocale'},p:629,o:699},
+ {id:10,img:'1604914416956-38b08c516877',cat:'tv',art:'sound',col:'#2b2d33',n:{en:'Soundbar 2.1 with subwoofer',fr:'Barre de son 2.1 avec caisson'},s:{en:'Bluetooth · HDMI ARC · 240 W',fr:'Bluetooth · HDMI ARC · 240 W'},p:189},
+ {id:11,img:'1758279745240-b75977c88fa8',cat:'laundry',art:'washer',col:'#dfe5ec',n:{en:'Twin-tub washing machine 9kg',fr:'Machine à laver semi-auto 9 kg'},s:{en:'Wash + spin · low water use',fr:'Lavage + essorage · peu d’eau'},p:269},
+ {id:12,img:'1626806787461-102c1bfaaea1',cat:'laundry',art:'washer',col:'#b8c1cc',n:{en:'Front loader 8kg inverter',fr:'Lave-linge frontal 8 kg inverter'},s:{en:'1400 rpm · 15 programmes',fr:'1400 tr/min · 15 programmes'},p:589,o:649},
+ {id:13,img:'1655300256335-beef51a914fe',cat:'solar',art:'solar',col:'#1f3b73',n:{en:'1.5 kVA solar backup kit',fr:'Kit solaire de secours 1,5 kVA'},s:{en:'Lights, TV, fridge · installed',fr:'Lumières, TV, frigo · installé'},p:890,b:'new'},
+ {id:14,img:'1780445392792-556e5609c5ab',cat:'solar',art:'solar',col:'#16305f',n:{en:'3 kVA solar system',fr:'Système solaire 3 kVA'},s:{en:'Whole house · lithium battery · installed',fr:'Toute la maison · batterie lithium · installé'},p:1790,o:1950,b:'hot'},
+ {id:15,img:'1759722665629-29df6ee4f9a5',cat:'lounge',art:'sofa',col:'#8a6a52',n:{en:'3-piece fabric lounge suite',fr:'Salon 3 pièces en tissu'},s:{en:'3 + 2 + 1 seater · solid pine frame',fr:'3 + 2 + 1 places · cadre en pin massif'},p:899,o:990,b:'hot'},
+ {id:16,img:'1759722665610-e13e59aa117b',cat:'lounge',art:'corner',col:'#5a6d7a',n:{en:'L-shaped corner couch',fr:'Canapé d’angle en L'},s:{en:'6 seater · stain-resistant fabric',fr:'6 places · tissu anti-taches'},p:1150},
+ {id:17,img:'1521607630287-ee2e81ad3ced',cat:'lounge',art:'tvstand',col:'#7a5a3f',n:{en:'TV stand 1.8 m',fr:'Meuble TV 1,8 m'},s:{en:'Up to 65" · 3 cabinets',fr:'Jusqu’à 65" · 3 placards'},p:159},
+ {id:18,img:'1758977404038-8aa1845d6635',cat:'dining',art:'dining',col:'#7a5a3f',n:{en:'6-seater dining suite',fr:'Ensemble salle à manger 6 places'},s:{en:'Solid timber · upholstered chairs',fr:'Bois massif · chaises rembourrées'},p:749,o:820},
+ {id:19,img:'1758977403341-0104135995af',cat:'dining',art:'dining',col:'#a07c5a',n:{en:'4-seater dining set',fr:'Ensemble repas 4 places'},s:{en:'Compact · ideal for flats',fr:'Compact · idéal pour appartement'},p:429},
+ {id:20,img:'1560185128-e173042f79dd',cat:'bed',art:'bed',col:'#6f5a8a',n:{en:'Queen bed + mattress',fr:'Lit queen + matelas'},s:{en:'Pocket spring · headboard included',fr:'Ressorts ensachés · tête de lit incluse'},p:489,b:'hot'},
+ {id:21,img:'1672137233327-37b0c1049e77',cat:'bed',art:'wardrobe',col:'#8a6a52',n:{en:'3-door wardrobe',fr:'Armoire 3 portes'},s:{en:'Mirror · hanging + shelves',fr:'Miroir · penderie + étagères'},p:379},
+ {id:22,img:'1765862835193-3c37388a409e',cat:'bed',art:'bed',col:'#4f6b5a',n:{en:'Bedroom suite (bed, 2 pedestals, dresser)',fr:'Chambre complète (lit, 2 chevets, coiffeuse)'},s:{en:'Double bed · oak finish',fr:'Lit double · finition chêne'},p:1240,o:1390},
+ {id:23,img:'1681418659069-eef28d44aeab',cat:'office',art:'desk',col:'#7a5a3f',n:{en:'Home office desk + chair',fr:'Bureau + chaise pour télétravail'},s:{en:'120 cm · ergonomic chair',fr:'120 cm · chaise ergonomique'},p:239,b:'new'}
+];
+const CATS=['all','fridge','cook','tv','laundry','solar','lounge','dining','bed','office'];
+const PACKS=[
+ {en:['Kitchen starter pack','Combi fridge 347L + 4-plate stove + microwave'],fr:['Pack cuisine','Frigo combiné 347 L + cuisinière 4 plaques + micro-ondes'],p:1239,was:1387},
+ {en:['Newlyweds home pack','Lounge suite + queen bed + 6-seater dining'],fr:['Pack jeunes mariés','Salon 3 pièces + lit queen + salle à manger 6 places'],p:1999,was:2137},
+ {en:['No-cuts pack','1.5 kVA solar kit + chest freezer 300L'],fr:['Pack zéro coupure','Kit solaire 1,5 kVA + congélateur 300 L'],p:1249,was:1349}
+];
+const BR=[
+ {en:['Harare CBD showroom','Sample address · Samora Machel Ave, Harare'],fr:['Showroom Harare centre','Adresse d’exemple · Samora Machel Ave, Harare'],q:'Samora Machel Avenue Harare'},
+ {en:['Chitungwiza branch','Sample address · Makoni Shopping Centre'],fr:['Agence Chitungwiza','Adresse d’exemple · Makoni Shopping Centre'],q:'Makoni Shopping Centre Chitungwiza'},
+ {en:['Bulawayo branch','Sample address · Fife Street, Bulawayo'],fr:['Agence Bulawayo','Adresse d’exemple · Fife Street, Bulawayo'],q:'Fife Street Bulawayo'}
+];
+const FAQ={en:[
+ ['Do you deliver outside Harare?','Yes. Delivery is free in Harare and Chitungwiza for orders over US$300. For other towns we use trusted transporters and quote the cost before you pay.'],
+ ['Which payment methods do you accept?','US dollars cash, ZiG at the official rate of the day, EcoCash, InnBucks, bank transfer and Visa/Mastercard.'],
+ ['How does lay-by work?','Pay 10% to reserve the item, then pay weekly or monthly for up to 3 months with no interest. We deliver once the balance is paid.'],
+ ['Are the products under warranty?','Appliances come with a 12 to 24-month warranty. Our repair team in Harare handles claims, and you keep your WhatsApp receipt as proof.'],
+ ['Can I see real photos before buying?','Of course. Send us a WhatsApp message and we will send photos or a short video of the exact item, fabric colour included.']
+],fr:[
+ ['Livrez-vous en dehors de Harare ?','Oui. La livraison est gratuite à Harare et Chitungwiza dès 300 US$ d’achat. Pour les autres villes, nous passons par des transporteurs de confiance et vous donnons le prix avant paiement.'],
+ ['Quels moyens de paiement acceptez-vous ?','Dollars US en espèces, ZiG au taux officiel du jour, EcoCash, InnBucks, virement bancaire et Visa/Mastercard.'],
+ ['Comment fonctionne le lay-by ?','Vous payez 10 % pour réserver l’article, puis chaque semaine ou chaque mois pendant 3 mois maximum, sans intérêts. Nous livrons quand le solde est payé.'],
+ ['Les produits sont-ils garantis ?','Les appareils ont une garantie de 12 à 24 mois. Notre équipe de réparation à Harare gère les réclamations ; votre reçu WhatsApp sert de preuve.'],
+ ['Puis-je voir de vraies photos avant d’acheter ?','Bien sûr. Envoyez-nous un message WhatsApp et nous vous envoyons des photos ou une courte vidéo de l’article exact, couleur du tissu comprise.']
+]};
+const T={en:{
+ demo:'Demo website – fictional business created by Jinhai Group. Prices are indicative of the Harare market.',demoCta:'Want a site like this?',
+ nShop:'Shop',nDeals:'Deals',nLay:'Lay-by',nBr:'Branches',nFaq:'FAQ',nCon:'Contact',hCta:'Get a quote',
+ s1tag:'New stock just landed in Harare',s1h:'Your home, <em>fully equipped</em>, at fair US$ prices',s1p:'Fridges, stoves, TVs, washing machines and solar backup – with free delivery in Harare and lay-by from 10% deposit.',s1b1:'Browse products',s1b2:'How lay-by works',
+ s2tag:'Furniture made to last',s2h:'Lounge, dining &amp; bedroom suites <em>that feel like home</em>',s2p:'Solid timber, quality fabrics and modern designs. Visit our showroom or order on WhatsApp – we deliver and assemble.',s2b1:'See furniture',s2b2:'Visit a showroom',
+ s3tag:'Beat load-shedding',s3h:'Solar backup kits <em>installed for you</em>',s3p:'Keep your fridge, lights and TV running during ZESA cuts. Complete kits with inverter, battery and installation.',s3b1:'View solar kits',s3b2:'Free home assessment',
+ strip:['Free delivery in Harare over US$300','Lay-by from 10% deposit','EcoCash · InnBucks · ZiG · US$','12–24 month warranty','Order on WhatsApp in 2 minutes'],
+ st1:'years in Zimbabwe',st2:'happy households',st3:'showrooms',st4:'delivery in Harare',
+ whyK:'Why Mhuri',whyH:'Shopping made simple and safe',whyP:'Everything a family needs to buy big items with confidence.',
+ w1h:'Free delivery',w1p:'Free in Harare and Chitungwiza for orders over US$300. Countrywide delivery available.',w2h:'Lay-by & easy pay',w2p:'Reserve with 10% and pay weekly. Cash US$, ZiG, EcoCash, InnBucks or card.',w3h:'Real warranty',w3p:'12 to 24 months on appliances, with our own repair team in Harare.',w4h:'Order on WhatsApp',w4p:'Ask a question, get photos and order without leaving your phone.',
+ shopK:'Our products',shopH:'Appliances & furniture',shopP:'Tap “Add to quote” on several items and send your full list on WhatsApp in one message.',priceNote:'Prices in US$, VAT included – indicative of the Harare market, December 2026.',
+ c_all:'All',c_fridge:'Fridges & freezers',c_cook:'Cooking',c_tv:'TV & audio',c_laundry:'Laundry',c_solar:'Solar backup',c_lounge:'Lounge',c_dining:'Dining',c_bed:'Bedroom',c_office:'Home office',
+ hot:'Best seller',new:'New',save:'Save',from:'Lay-by from',wk:'/week',add:'Add to quote',added:'In quote ✓',order:'Order',
+ items:n=>n+(n>1?' items':' item')+' in your quote',qSend:'Send list on WhatsApp',
+ dTag:'Festive season deals',dH:'Combo packs: save up to US$180',dP:'Moving in, getting married or starting fresh? Our packs bundle the essentials at a better price. Offer ends in:',cdD:'days',cdH:'hrs',cdM:'min',cdS:'sec',dBtn:'Ask about a pack',was:'was',
+ lK:'Lay-by calculator',lH:'Take it home step by step',lP:'Choose a product, your deposit and how many weeks you need. We keep the item for you until it’s fully paid.',l1h:'Pay a 10% deposit',l1p:'In store, by EcoCash or bank transfer. The item is reserved in your name.',l2h:'Pay weekly or monthly',l2p:'Up to 3 months, no interest. We send a WhatsApp receipt after each payment.',l3h:'We deliver',l3p:'Once the balance is paid, delivery is free in Harare and Chitungwiza.',
+ cP:'Product',cD:'Deposit',cW:'Weeks',cDep:'Deposit today',cWeek:'Per week',cTot:'Total (no interest)',cBtn:'Reserve on WhatsApp',
+ gK:'Showroom',gH:'Come and see before you buy',g:['Kitchen corner','Lounge suites','Smart TVs','Solar display','Bedroom suites','Dining'],
+ rK:'Customers',rH:'What families say',smp:'Sample review',r1:'“Bought a fridge and a stove on lay-by. Paid every Friday by EcoCash and they delivered to Mabvuku two days after the last payment.”',r2:'“The solar kit changed everything. During ZESA cuts our fridge and lights keep running. The installers were clean and on time.”',r3:'“Ordered a lounge suite on WhatsApp from Bulawayo, got photos of the real fabric before paying. Very good service.”',
+ bK:'Branches',bH:'3 showrooms near you',bP:'Sample addresses for this demo.',fH:'Questions we often get',
+ cK:'Contact',cH:'Ask for a quote or a delivery date',cPp:'We reply within 1 hour during shop hours (Mon–Sat, 8:00–17:30).',fName:'Your name',fPhone:'Phone / WhatsApp',fInt:'I’m interested in',o1:'Appliances',o2:'Furniture',o3:'Solar backup kit',o4:'Lay-by',fMsg:'Message',fMsgPh:'E.g. 2-door fridge + 4-plate stove, delivery to Borrowdale',fSend:'Send my request',fOk:'Thank you! This is a demo, so no real order was placed – on a live site the shop would call you back.',
+ call:'Call',hrs:'Opening hours',hrsV:'Mon–Fri 8:00–17:30 · Sat 8:00–14:00',pay:'We accept',
+ fAbout:'Fictional appliance and furniture store created as a demo by Jinhai Group.',fFurn:'Furniture',fHelp:'Help',fDemo:'demo, fictional business',fBy:'Website by <a href="https://jinhaigrp.com" target="_blank" rel="noopener">Jinhai Group</a>',
+ waHi:'Hello Mhuri, I would like to order:',waLay:'Hello Mhuri, I want to reserve on lay-by:',waPack:'Hello Mhuri, I am interested in a combo pack.',fc:['Free delivery','Harare & Chitungwiza'],fc2:['Lay-by','from 10% deposit'],fc3:['No ZESA?','Stay powered']
+},fr:{
+ demo:'Site de démonstration – entreprise fictive créée par Jinhai Group. Prix indicatifs du marché de Harare.',demoCta:'Vous voulez un site comme celui-ci ?',
+ nShop:'Boutique',nDeals:'Promos',nLay:'Lay-by',nBr:'Magasins',nFaq:'FAQ',nCon:'Contact',hCta:'Demander un devis',
+ s1tag:'Nouvel arrivage à Harare',s1h:'Votre maison <em>tout équipée</em>, à prix justes en US$',s1p:'Frigos, cuisinières, TV, machines à laver et solaire de secours – livraison gratuite à Harare et lay-by dès 10 % d’acompte.',s1b1:'Voir les produits',s1b2:'Comment marche le lay-by',
+ s2tag:'Des meubles qui durent',s2h:'Salons, salles à manger et chambres <em>où l’on se sent chez soi</em>',s2p:'Bois massif, tissus de qualité et designs modernes. Venez au showroom ou commandez sur WhatsApp – nous livrons et montons.',s2b1:'Voir les meubles',s2b2:'Visiter un showroom',
+ s3tag:'Fini les coupures',s3h:'Kits solaires de secours <em>installés chez vous</em>',s3p:'Gardez frigo, lumières et TV allumés pendant les coupures ZESA. Kits complets avec onduleur, batterie et installation.',s3b1:'Voir les kits solaires',s3b2:'Diagnostic gratuit',
+ strip:['Livraison gratuite à Harare dès 300 US$','Lay-by dès 10 % d’acompte','EcoCash · InnBucks · ZiG · US$','Garantie 12 à 24 mois','Commande WhatsApp en 2 minutes'],
+ st1:'ans au Zimbabwe',st2:'foyers satisfaits',st3:'showrooms',st4:'livraison à Harare',
+ whyK:'Pourquoi Mhuri',whyH:'Acheter simplement et en confiance',whyP:'Tout ce qu’une famille attend pour acheter de gros articles sans risque.',
+ w1h:'Livraison gratuite',w1p:'Gratuite à Harare et Chitungwiza dès 300 US$. Livraison possible dans tout le pays.',w2h:'Lay-by et paiement facile',w2p:'Réservez avec 10 % et payez chaque semaine. US$, ZiG, EcoCash, InnBucks ou carte.',w3h:'Vraie garantie',w3p:'12 à 24 mois sur l’électroménager, avec notre propre équipe de réparation à Harare.',w4h:'Commande sur WhatsApp',w4p:'Posez vos questions, recevez des photos et commandez depuis votre téléphone.',
+ shopK:'Nos produits',shopH:'Électroménager et meubles',shopP:'Touchez « Ajouter au devis » sur plusieurs articles et envoyez toute la liste sur WhatsApp en un seul message.',priceNote:'Prix en US$, TVA incluse – indicatifs du marché de Harare, décembre 2026.',
+ c_all:'Tout',c_fridge:'Frigos et congélateurs',c_cook:'Cuisson',c_tv:'TV et son',c_laundry:'Lavage',c_solar:'Solaire',c_lounge:'Salon',c_dining:'Salle à manger',c_bed:'Chambre',c_office:'Bureau',
+ hot:'Meilleure vente',new:'Nouveau',save:'Économisez',from:'Lay-by dès',wk:'/sem.',add:'Ajouter au devis',added:'Dans le devis ✓',order:'Commander',
+ items:n=>n+(n>1?' articles':' article')+' dans votre devis',qSend:'Envoyer la liste sur WhatsApp',
+ dTag:'Promos des fêtes',dH:'Packs combinés : jusqu’à 180 US$ d’économie',dP:'Emménagement, mariage ou nouveau départ ? Nos packs regroupent l’essentiel à meilleur prix. Fin de l’offre dans :',cdD:'jours',cdH:'h',cdM:'min',cdS:'s',dBtn:'Demander un pack',was:'au lieu de',
+ lK:'Calculateur lay-by',lH:'Emportez-le étape par étape',lP:'Choisissez un produit, votre acompte et le nombre de semaines. Nous gardons l’article jusqu’au paiement complet.',l1h:'Versez 10 % d’acompte',l1p:'En magasin, par EcoCash ou virement. L’article est réservé à votre nom.',l2h:'Payez chaque semaine ou chaque mois',l2p:'Jusqu’à 3 mois, sans intérêts. Un reçu WhatsApp après chaque paiement.',l3h:'Nous livrons',l3p:'Une fois le solde payé, livraison gratuite à Harare et Chitungwiza.',
+ cP:'Produit',cD:'Acompte',cW:'Semaines',cDep:'Acompte aujourd’hui',cWeek:'Par semaine',cTot:'Total (sans intérêts)',cBtn:'Réserver sur WhatsApp',
+ gK:'Showroom',gH:'Venez voir avant d’acheter',g:['Coin cuisine','Salons','TV connectées','Espace solaire','Chambres','Salle à manger'],
+ rK:'Clients',rH:'Ce que disent les familles',smp:'Exemple d’avis',r1:'« J’ai pris un frigo et une cuisinière en lay-by. Je payais chaque vendredi par EcoCash et ils ont livré à Mabvuku deux jours après le dernier paiement. »',r2:'« Le kit solaire a tout changé. Pendant les coupures ZESA, le frigo et les lumières continuent de marcher. Installateurs propres et ponctuels. »',r3:'« J’ai commandé un salon sur WhatsApp depuis Bulawayo et reçu des photos du vrai tissu avant de payer. Très bon service. »',
+ bK:'Magasins',bH:'3 showrooms près de chez vous',bP:'Adresses d’exemple pour cette démo.',fH:'Les questions fréquentes',
+ cK:'Contact',cH:'Demandez un devis ou une date de livraison',cPp:'Réponse en moins d’1 heure aux heures d’ouverture (lun–sam, 8h–17h30).',fName:'Votre nom',fPhone:'Téléphone / WhatsApp',fInt:'Je suis intéressé(e) par',o1:'Électroménager',o2:'Meubles',o3:'Kit solaire',o4:'Lay-by',fMsg:'Message',fMsgPh:'Ex. : frigo 2 portes + cuisinière 4 plaques, livraison à Borrowdale',fSend:'Envoyer ma demande',fOk:'Merci ! Ceci est une démo : aucune commande réelle n’a été passée. Sur un vrai site, le magasin vous rappellerait.',
+ call:'Appeler',hrs:'Horaires',hrsV:'Lun–ven 8h–17h30 · sam 8h–14h',pay:'Paiements acceptés',
+ fAbout:'Magasin fictif d’électroménager et de meubles, créé comme démo par Jinhai Group.',fFurn:'Meubles',fHelp:'Aide',fDemo:'démo, entreprise fictive',fBy:'Site réalisé par <a href="https://jinhaigrp.com" target="_blank" rel="noopener">Jinhai Group</a>',
+ waHi:'Bonjour Mhuri, je voudrais commander :',waLay:'Bonjour Mhuri, je voudrais réserver en lay-by :',waPack:'Bonjour Mhuri, je suis intéressé(e) par un pack.',fc:['Livraison gratuite','Harare et Chitungwiza'],fc2:['Lay-by','dès 10 % d’acompte'],fc3:['Coupure ZESA ?','Restez alimenté']
+}};
+let L='en', cur='all', quote=new Set();
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const money=v=>'$'+Math.round(v).toLocaleString('en-US');
+const wa=t=>'https://wa.me/'+WA+'?text='+encodeURIComponent(t);
+
+function heroVis(){
+ const fc=(t,st)=>`<div class="fcard" style="${st}"><b>${t[0]}</b>${t[1]}</div>`;
+ const ph=(id)=>`<div class="hph"><img src="${U(id,900)}" alt="" fetchpriority="high"></div>`;
+ $('#v1').innerHTML=ph('1588854337115-1c67d9247e4d')+fc(T[L].fc,'left:-10px;top:18px')+fc(T[L].fc2,'right:14px;bottom:18px;animation-delay:1.2s');
+ $('#v2').innerHTML=ph('1583847268964-b28dc8f51f92')+fc([money(899),L==='fr'?'Salon 3 pièces':'3-piece lounge'],'left:-10px;top:18px')+fc(T[L].fc2,'right:14px;bottom:18px;animation-delay:1.2s');
+ $('#v3').innerHTML=ph('1655300256335-beef51a914fe')+fc(T[L].fc3,'right:14px;top:18px')+fc([money(890),'1.5 kVA'],'left:-10px;bottom:18px;animation-delay:1.2s');
+}
+function tabs(){
+ $('#tabs').innerHTML=CATS.map(c=>`<button role="tab" aria-selected="${c===cur}" class="${c===cur?'on':''}" data-c="${c}">${T[L]['c_'+c]}</button>`).join('');
+ $$('#tabs button').forEach(b=>b.onclick=()=>{cur=b.dataset.c;tabs();grid()});
+}
+function grid(){
+ const list=P.filter(p=>cur==='all'||p.cat===cur);
+ $('#grid').innerHTML=list.map((p,i)=>{
+  const lay=(p.p*.9)/8;
+  const badge=p.b?`<span class="badge ${p.b==='new'?'t':''}">${T[L][p.b]}</span>`:(p.o?`<span class="badge">${T[L].save} ${money(p.o-p.p)}</span>`:'');
+  return `<article class="pc" style="animation-delay:${Math.min(i,8)*50}ms"><div class="pimg" style="background:${BG[p.cat]}">${badge}<img src="${U(p.img,600)}" alt="${p.n[L]}" loading="lazy" width="600" height="450"></div><div class="pb"><span class="cat">${T[L]['c_'+p.cat]}</span><h3>${p.n[L]}</h3><p class="spec">${p.s[L]}</p><div class="price"><b>${money(p.p)}</b>${p.o?`<s>${money(p.o)}</s>`:''}</div><p class="lb">${T[L].from} ${money(lay)}${T[L].wk}</p><div class="pact"><button class="btn addq ${quote.has(p.id)?'in':''}" data-id="${p.id}">${quote.has(p.id)?T[L].added:T[L].add}</button><a class="btn btn-w" target="_blank" rel="noopener" href="${wa(T[L].waHi+' '+p.n[L]+' ('+money(p.p)+')')}" aria-label="${T[L].order}: ${p.n[L]}"><svg width="16" height="16" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.7 15l-1.3 5 5.1-1.3A10 10 0 1 0 12 2z"/></svg>${T[L].order}</a></div></div></article>`}).join('');
+ $$('.addq').forEach(b=>b.onclick=()=>{const id=+b.dataset.id;quote.has(id)?quote.delete(id):quote.add(id);grid();qbar()});
+}
+function qbar(){
+ const items=P.filter(p=>quote.has(p.id)), tot=items.reduce((a,p)=>a+p.p,0);
+ $('#qbar').classList.toggle('show',items.length>0);
+ $('#qtxt').innerHTML=T[L].items(items.length)+' · <b>'+money(tot)+'</b>';
+ $('#qsend').href=wa(T[L].waHi+'\n'+items.map(p=>'- '+p.n[L]+' ('+money(p.p)+')').join('\n')+'\nTotal: '+money(tot));
+ $('#qsend').textContent=T[L].qSend;
+}
+function packs(){
+ $('#packs').innerHTML=PACKS.map(k=>`<div class="pk"><div><h4>${k[L][0]}</h4><small>${k[L][1]} · ${T[L].was} ${money(k.was)}</small></div><b>${money(k.p)}</b></div>`).join('');
+ $('#dealWa').href=wa(T[L].waPack);
+}
+function layby(){
+ const s=$('#lp'),v=s.value;
+ s.innerHTML=P.map(p=>`<option value="${p.id}">${p.n[L]} – ${money(p.p)}</option>`).join('');
+ s.value=v||1; calc();
+}
+function calc(){
+ const p=P.find(x=>x.id==$('#lp').value)||P[0],d=+$('#ld').value,w=+$('#lw').value,dep=p.p*d/100;
+ $('#ldv').textContent=d+'%';$('#lwv').textContent=w;
+ $('#rd').textContent=money(dep);$('#rw').textContent=money((p.p-dep)/w);$('#rt').textContent=money(p.p);
+ $('#lwa').href=wa(T[L].waLay+' '+p.n[L]+' ('+money(p.p)+'), '+d+'% / '+w+' '+T[L].cW.toLowerCase());
+}
+function gal(){
+ const g=[['1740803292822-a742c6a4fef0','w'],['1759722665629-29df6ee4f9a5','t'],['1595935736128-db1f0a261263','t'],['1780445392792-556e5609c5ab','w'],['1765862835193-3c37388a409e','w'],['1758977404038-8aa1845d6635','w']];
+ $('#gal').innerHTML=g.map((x,i)=>`<div class="gi rv in ${x[1]}"><img src="${U(x[0],x[1]==='w'?900:500)}" alt="${T[L].g[i]}" loading="lazy"><span>${T[L].g[i]}</span></div>`).join('');
+}
+function branches(){
+ $('#bl').innerHTML=BR.map((b,i)=>`<div class="b1 ${i===0?'on':''}" data-i="${i}" tabindex="0"><div class="pin"><svg width="20" height="20" viewBox="0 0 24 24" fill="#0fa89b"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></div><div><h4>${b[L][0]}</h4><p>${b[L][1]}</p><p>${T[L].hrsV}</p></div></div>`).join('');
+ $$('.b1').forEach(e=>{const go=()=>{$$('.b1').forEach(x=>x.classList.remove('on'));e.classList.add('on');$('#map').src='https://www.google.com/maps?q='+encodeURIComponent(BR[e.dataset.i].q)+'&output=embed'};e.onclick=go;e.onkeydown=k=>{if(k.key==='Enter')go()}});
+}
+function faqs(){$('#faqs').innerHTML=FAQ[L].map((f,i)=>`<details class="rv in" ${i===0?'open':''}><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('')}
+function strip(){const s=T[L].strip.map(x=>`<span>★ ${x}</span>`).join('');$('#strip').innerHTML=s+s}
+function setLang(l){
+ L=l;document.documentElement.lang=l;
+ try{localStorage.setItem('mhuri-lang',l)}catch(e){}
+ $$('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===l));
+ $$('[data-i18n]').forEach(e=>{const v=T[l][e.dataset.i18n];if(typeof v==='string')e.textContent=v.replace(/&amp;/g,'&')});
+ $$('[data-i18n-html]').forEach(e=>e.innerHTML=T[l][e.dataset.i18nHtml]);
+ $$('[data-i18n-ph]').forEach(e=>e.placeholder=T[l][e.dataset.i18nPh]);
+ heroVis();tabs();grid();qbar();packs();layby();gal();branches();faqs();strip();
+}
+/* language */
+let pref='en';try{pref=localStorage.getItem('mhuri-lang')||((navigator.language||'').startsWith('fr')?'fr':'en')}catch(e){pref=(navigator.language||'').startsWith('fr')?'fr':'en'}
+$$('.lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
+setLang(pref);
+/* header + burger */
+const h=$('#hdr');addEventListener('scroll',()=>h.classList.toggle('shrink',scrollY>30),{passive:true});
+const bg=$('#burger'),mn=$('#menu');
+bg.onclick=()=>{const o=mn.classList.toggle('open');bg.setAttribute('aria-expanded',o)};
+$$('#menu a').forEach(a=>a.onclick=()=>{mn.classList.remove('open');bg.setAttribute('aria-expanded',false)});
+/* category links */
+$$('[data-cat]').forEach(a=>a.addEventListener('click',()=>{cur=a.dataset.cat;tabs();grid()}));
+/* slider */
+const sl=$$('.slide');let si=0,timer;
+$('#dots').innerHTML=sl.map((_,i)=>`<button aria-label="Slide ${i+1}"></button>`).join('');
+const dts=$$('#dots button');
+function go(n){sl[si].classList.remove('on');dts[si].classList.remove('on');si=(n+sl.length)%sl.length;sl[si].classList.add('on');void dts[si].offsetWidth;dts[si].classList.add('on');clearInterval(timer);timer=setInterval(()=>go(si+1),6000)}
+dts.forEach((d,i)=>d.onclick=()=>go(i));$('#prev').onclick=()=>go(si-1);$('#next').onclick=()=>go(si+1);
+let tx=0;const hero=$('.hero');hero.addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});hero.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>40)go(si+(dx<0?1:-1))});
+go(0);
+/* reveal + counters */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const s=[...e.target.parentNode.children].filter(c=>c.classList.contains('rv'));e.target.style.transitionDelay=(s.indexOf(e.target)%4*90)+'ms';e.target.classList.add('in');const c=e.target.querySelector('[data-count]');if(c)count(c);io.unobserve(e.target)}}),{threshold:.12});
+$$('.rv:not(.in)').forEach(e=>io.observe(e));
+function count(el){const to=+el.dataset.count,suf=el.dataset.suf||'',t0=performance.now();(function f(t){const p=Math.min((t-t0)/1400,1),v=Math.round(to*(1-Math.pow(1-p,3)));el.textContent=v.toLocaleString('en-US')+suf;if(p<1)requestAnimationFrame(f)})(t0)}
+/* countdown to 31 Dec */
+const end=new Date(new Date().getFullYear(),11,31,23,59,59);
+function tick(){let d=Math.max(0,end-new Date());const v=[864e5,36e5,6e4,1e3].map(u=>{const q=Math.floor(d/u);d-=q*u;return q});$$('#cd b').forEach((b,i)=>b.textContent=String(v[i]).padStart(2,'0'))}
+tick();setInterval(tick,1000);
+/* lay-by inputs */
+['#lp','#ld','#lw'].forEach(s=>$(s).addEventListener('input',calc));
+/* form */
+$('#qform').addEventListener('submit',e=>{e.preventDefault();const f=e.target;fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()}).catch(()=>{}).finally(()=>{$('#ok').classList.add('show');f.reset()})});
+</script>
+</body>
+</html>
