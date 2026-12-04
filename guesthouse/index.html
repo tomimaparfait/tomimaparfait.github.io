@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Msasa Garden Guest House – Harare (Demo)</title>
+<meta name="description" content="Demo website by Jinhai Group: a fictional guest house in Harare with rooms, US$ prices, booking calculator and WhatsApp booking.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%234f7a5a'/%3E%3Cpath d='M12 34 32 16l20 18v16H12z' fill='%23fbf7f1'/%3E%3Crect x='28' y='38' width='8' height='12' fill='%23c4622d'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#fbf7f1;--sand:#f3e7d7;--sand2:#e9d9c3;--terra:#c4622d;--terra2:#e08a55;--green:#4f7a5a;--green2:#2f4b37;--ink:#22201c;--mut:#6e675d;--wa:#25d366;--r:18px}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth}
+body{font-family:"DM Sans",system-ui,sans-serif;color:var(--ink);background:var(--cream);line-height:1.6;overflow-x:hidden}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.12;color:var(--ink)}
+a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
+.wrap{width:min(1180px,92%);margin:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 22px;border-radius:999px;font-weight:600;border:0;cursor:pointer;font-size:15px;transition:transform .25s,box-shadow .25s,background .25s;font-family:inherit}
+.btn:hover{transform:translateY(-2px)}
+.btn-t{background:var(--terra);color:#fff;box-shadow:0 10px 24px rgba(196,98,45,.3)}
+.btn-t:hover{background:#b3551f}
+.btn-o{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.5);backdrop-filter:blur(4px)}
+.btn-w{background:var(--wa);color:#fff}
+.btn-l{background:#fff;color:var(--ink);border:1px solid var(--sand2)}
+:focus-visible{outline:3px solid var(--terra);outline-offset:3px}
+.demo{background:var(--green2);color:#eef3ee;font-size:13px;text-align:center;padding:8px 12px}
+.demo a{color:#ffd2b0;font-weight:600;text-decoration:underline}
+header{position:sticky;top:0;z-index:50;background:rgba(251,247,241,.92);backdrop-filter:blur(10px);transition:box-shadow .3s;border-bottom:1px solid var(--sand2)}
+header.shrink{box-shadow:0 8px 24px rgba(60,40,20,.12)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:72px;gap:14px;transition:height .3s}
+header.shrink .nav{height:60px}
+.logo{display:flex;align-items:center;gap:10px;font-family:Fraunces;font-weight:700;font-size:20px;white-space:nowrap}
+.logo small{display:block;font-family:"DM Sans";font-weight:500;font-size:10.5px;color:var(--mut);letter-spacing:.14em;text-transform:uppercase}
+.logo .mk{width:40px;height:40px;border-radius:12px;background:var(--green);display:grid;place-items:center;flex:none}
+.menu{display:flex;gap:2px}
+.menu a{font-size:14.5px;font-weight:500;padding:8px 12px;position:relative;white-space:nowrap}
+.menu a::after{content:"";position:absolute;left:12px;bottom:3px;height:2px;width:0;background:var(--terra);transition:width .25s}
+.menu a:hover::after{width:calc(100% - 24px)}
+.right{display:flex;align-items:center;gap:10px}
+.lang{display:flex;background:var(--sand);border-radius:999px;padding:3px}
+.lang button{border:0;background:none;color:var(--mut);font-weight:700;font-size:12px;padding:6px 10px;border-radius:999px;cursor:pointer}
+.lang button.on{background:var(--green);color:#fff}
+.burger{display:none;width:42px;height:42px;border:0;border-radius:12px;background:var(--sand);cursor:pointer;position:relative}
+.burger span,.burger span::before,.burger span::after{position:absolute;left:11px;width:20px;height:2px;background:var(--ink);transition:.3s;content:""}
+.burger span{top:20px}.burger span::before{top:-6px;left:0}.burger span::after{top:6px;left:0}
+.burger[aria-expanded=true] span{background:transparent}
+.burger[aria-expanded=true] span::before{top:0;transform:rotate(45deg)}
+.burger[aria-expanded=true] span::after{top:0;transform:rotate(-45deg)}
+.hcta{padding:10px 16px;font-size:14px}
+@media(max-width:1120px) and (min-width:861px){.menu a{padding:8px 8px;font-size:13.5px}.hcta{display:none}}
+@media(max-width:860px){.burger{display:block}.hcta{display:none}
+.menu{position:fixed;left:0;right:0;top:0;padding:90px 6% 26px;flex-direction:column;background:var(--cream);transform:translateY(-110%);visibility:hidden;transition:transform .35s,visibility .35s;z-index:-1;box-shadow:0 20px 40px rgba(60,40,20,.18)}
+.menu.open{transform:none;visibility:visible}.menu a{font-size:17px;padding:13px 4px;border-bottom:1px solid var(--sand2)}}
+/* hero */
+.hero{position:relative;height:min(86vh,720px);min-height:560px;overflow:hidden;background:#2b2a24}
+.slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity 1s,visibility 1s}
+.slide.on{opacity:1;visibility:visible}
+.slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.15);transition:transform 7s ease-out}
+.slide.on img{transform:scale(1)}
+.slide::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(25,22,16,.78),rgba(25,22,16,.4) 55%,rgba(25,22,16,.1)),linear-gradient(0deg,rgba(25,22,16,.55),transparent 45%)}
+.htxt{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:center;max-width:620px;padding-bottom:60px}
+.tag{display:inline-block;align-self:flex-start;background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.4);padding:6px 14px;border-radius:999px;font-size:13px;font-weight:600;margin-bottom:18px;backdrop-filter:blur(4px)}
+.hero h1{color:#fff;font-size:clamp(36px,5.6vw,62px);margin-bottom:16px}
+.hero h1 em{color:#ffc89e;font-style:italic}
+.hero p{color:#f1ebe2;font-size:18px;margin-bottom:28px;max-width:540px}
+.hb{display:flex;gap:12px;flex-wrap:wrap}
+.htxt>*{opacity:0;transform:translateY(26px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}
+.slide.on .htxt>*{opacity:1;transform:none}
+.slide.on .htxt>*:nth-child(2){transition-delay:.12s}.slide.on .htxt>*:nth-child(3){transition-delay:.24s}.slide.on .htxt>*:nth-child(4){transition-delay:.36s}
+.dots{position:absolute;bottom:120px;left:4%;display:flex;gap:8px;z-index:5}
+.dots button{width:38px;height:4px;border:0;border-radius:4px;background:rgba(255,255,255,.35);cursor:pointer;position:relative;overflow:hidden;padding:0}
+.dots button.on::after{content:"";position:absolute;inset:0;background:#ffc89e;animation:prog 6s linear forwards}
+@keyframes prog{from{transform:translateX(-100%)}to{transform:none}}
+/* quick booking bar */
+.qb{position:relative;z-index:6;margin-top:-70px;background:#fff;border-radius:22px;box-shadow:0 24px 50px rgba(60,40,20,.18);padding:18px;display:grid;grid-template-columns:repeat(4,1fr) auto;gap:12px;align-items:end}
+.qb label{font-size:12.5px;font-weight:700;color:var(--mut);display:block;margin-bottom:5px;text-transform:uppercase;letter-spacing:.05em}
+.qb input,.qb select,form input,form select,form textarea{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--sand2);background:var(--cream);font:inherit;font-size:16px;color:var(--ink)}
+@media(max-width:900px){.qb{grid-template-columns:1fr 1fr;margin-top:-50px}.qb .btn{grid-column:1/-1}}
+section{padding:90px 0}
+.sh{text-align:center;max-width:680px;margin:0 auto 40px}
+.k{color:var(--terra);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:12.5px}
+.sh h2,.ab h2{font-size:clamp(30px,4vw,44px);margin:8px 0 12px}
+.sh p{color:var(--mut)}
+/* about */
+.ab{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.ab p{color:var(--mut);margin-bottom:14px}
+.ph{position:relative;height:470px}
+.ph .a{position:absolute;right:0;top:0;width:74%;height:84%;border-radius:26px;overflow:hidden;box-shadow:0 26px 50px rgba(60,40,20,.25)}
+.ph .b{position:absolute;left:0;bottom:0;width:50%;height:50%;border-radius:20px;overflow:hidden;border:6px solid var(--cream);box-shadow:0 26px 50px rgba(60,40,20,.25)}
+.ph img{width:100%;height:100%;object-fit:cover}
+.fl{position:absolute;left:6%;top:10%;background:#fff;border-radius:16px;padding:12px 16px;box-shadow:0 16px 34px rgba(60,40,20,.2);font-size:13px;animation:bob 4s ease-in-out infinite}
+.fl b{display:block;font-family:Fraunces;font-size:22px;color:var(--terra)}
+@keyframes bob{50%{transform:translateY(-9px)}}
+.cnt{display:flex;gap:30px;margin:22px 0 26px;flex-wrap:wrap}
+.cnt b{font-family:Fraunces;font-size:36px;color:var(--green);display:block;line-height:1}
+.cnt span{font-size:13.5px;color:var(--mut)}
+@media(max-width:860px){.ab{grid-template-columns:1fr}.ph{height:360px}}
+/* rooms */
+#rooms{background:var(--sand)}
+.rooms{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+@media(max-width:1060px){.rooms{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.rooms{grid-template-columns:1fr}}
+.room{background:#fff;border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:transform .3s,box-shadow .3s;border:1px solid transparent}
+.room:hover{transform:translateY(-6px);box-shadow:0 20px 40px rgba(60,40,20,.14);border-color:var(--terra2)}
+.room.pop{border-color:var(--terra)}
+.rimg{position:relative;aspect-ratio:4/3;overflow:hidden}
+.rimg img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.room:hover .rimg img{transform:scale(1.07)}
+.lbl{position:absolute;top:12px;left:12px;background:var(--terra);color:#fff;font-size:11.5px;font-weight:700;padding:4px 10px;border-radius:999px}
+.rb{padding:16px 18px 18px;display:flex;flex-direction:column;flex:1}
+.rb h3{font-size:20px}
+.rb .meta{font-size:13px;color:var(--mut);margin:4px 0 10px}
+.am{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.am span{background:var(--cream);border:1px solid var(--sand2);font-size:12px;padding:3px 9px;border-radius:999px}
+.pr{display:flex;align-items:baseline;gap:6px;margin-top:auto;margin-bottom:12px}
+.pr b{font-family:Fraunces;font-size:26px;color:var(--terra)}
+.pr span{color:var(--mut);font-size:13.5px}
+.rb .btn{padding:10px 14px;font-size:14px}
+/* booking */
+.bk{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:start}
+form{background:#fff;border-radius:24px;padding:28px;display:grid;grid-template-columns:1fr 1fr;gap:14px;box-shadow:0 18px 40px rgba(60,40,20,.08)}
+form .full{grid-column:1/-1}
+form label{font-size:13px;color:var(--mut);font-weight:600;display:block;margin-bottom:6px}
+form textarea{min-height:90px;resize:vertical}
+.chk{display:flex;gap:8px;align-items:center;font-size:14.5px}
+.chk input{width:20px;height:20px;accent-color:var(--terra)}
+.sum{background:var(--green2);color:#fff;border-radius:24px;padding:28px;position:sticky;top:90px}
+.sum h3{color:#fff;font-size:22px;margin-bottom:16px}
+.line{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.14);font-size:15px}
+.tot{display:flex;justify-content:space-between;align-items:baseline;margin:16px 0 20px}
+.tot b{font-family:Fraunces;font-size:36px;color:#ffc89e}
+.sum small{color:#cfdccf;display:block;margin-top:12px;font-size:12.5px}
+.ok{display:none;background:#e7f1e9;border:1px solid var(--green);padding:12px;border-radius:12px;font-size:14px}
+.ok.show{display:block;animation:fadeUp .5s}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media(max-width:860px){.bk{grid-template-columns:1fr}form{grid-template-columns:1fr}.sum{position:static}}
+/* amenities */
+#amen{background:var(--green2);color:#fff}
+#amen .sh h2{color:#fff}#amen .sh p{color:#cfdccf}#amen .k{color:#ffc89e}
+.ams{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.amc{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:var(--r);padding:22px;transition:.3s}
+.amc:hover{background:rgba(255,255,255,.1);transform:translateY(-4px)}
+.amc .ic{width:46px;height:46px;border-radius:14px;background:rgba(255,200,158,.16);display:grid;place-items:center;margin-bottom:12px}
+.amc h3{color:#fff;font-size:17px;margin-bottom:4px;font-family:"DM Sans"}
+.amc p{color:#cfdccf;font-size:14px}
+@media(max-width:900px){.ams{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.ams{grid-template-columns:1fr}}
+/* experiences */
+.exs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.ex{position:relative;border-radius:22px;overflow:hidden;min-height:340px;display:flex;align-items:flex-end;color:#fff}
+.ex img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.ex:hover img{transform:scale(1.07)}
+.ex::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(20,18,14,.85),transparent 60%)}
+.ex div{position:relative;z-index:1;padding:22px}
+.ex h3{color:#fff;font-size:22px}
+.ex p{font-size:14px;color:#eee6da}
+.ex b{color:#ffc89e}
+@media(max-width:860px){.exs{grid-template-columns:1fr}}
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:190px;gap:14px;grid-auto-flow:dense}
+.gi{position:relative;border-radius:18px;overflow:hidden}
+.gi img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.gi:hover img{transform:scale(1.08)}
+.gi.w{grid-column:span 2}.gi.t{grid-row:span 2}
+.gi span{position:absolute;left:12px;bottom:12px;background:rgba(30,26,20,.55);backdrop-filter:blur(6px);color:#fff;font-size:12.5px;padding:5px 12px;border-radius:999px}
+@media(max-width:760px){.gal{grid-template-columns:1fr 1fr;grid-auto-rows:150px}}
+/* reviews */
+#reviews{background:var(--sand)}
+.revs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.rc{background:#fff;border-radius:var(--r);padding:24px}
+.sample{display:inline-block;font-size:11px;background:var(--sand);color:var(--mut);padding:2px 8px;border-radius:999px;margin-bottom:10px;font-weight:600}
+.stars{color:#e0a82e;letter-spacing:2px;margin-bottom:8px}
+.rc p{margin-bottom:14px;font-size:15px}
+.who{display:flex;align-items:center;gap:10px;font-size:14px}
+.who i{width:38px;height:38px;border-radius:50%;background:var(--green);color:#fff;font-style:normal;display:grid;place-items:center;font-weight:700}
+.who small{display:block;color:var(--mut);font-size:12px}
+@media(max-width:860px){.revs{grid-template-columns:1fr}}
+.loc{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.map{border-radius:22px;overflow:hidden;min-height:340px;background:var(--sand)}
+.map iframe{width:100%;height:100%;min-height:340px;border:0}
+.faq{display:grid;gap:12px;align-content:start}
+details{border:1px solid var(--sand2);border-radius:16px;padding:4px 20px;background:#fff;transition:.3s}
+details[open]{border-color:var(--terra);box-shadow:0 10px 30px rgba(60,40,20,.08)}
+summary{cursor:pointer;list-style:none;font-weight:600;padding:15px 0;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:24px;line-height:1;color:var(--terra);transition:transform .3s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{padding:0 0 16px;color:var(--mut)}
+@media(max-width:860px){.loc{grid-template-columns:1fr}}
+footer{background:#1f2a21;color:#b9c4b9;padding:50px 0 30px;font-size:14px}
+.fg{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:26px;margin-bottom:30px}
+footer h4{color:#fff;font-size:15px;margin-bottom:12px}
+footer .logo{color:#fff}footer .logo small{color:#b9c4b9}
+footer li{list-style:none;margin:6px 0}
+footer a:hover{color:#ffc89e}
+.fb{border-top:1px solid rgba(255,255,255,.1);padding-top:20px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px}
+.fb a{color:#ffc89e}
+@media(max-width:760px){.fg{grid-template-columns:1fr}}
+.wa{position:fixed;right:20px;bottom:20px;width:60px;height:60px;border-radius:50%;background:var(--wa);display:grid;place-items:center;z-index:70;box-shadow:0 10px 26px rgba(37,211,102,.5)}
+.wa::before{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--wa);animation:pulse 2s infinite}
+@keyframes pulse{to{transform:scale(1.6);opacity:0}}
+.rv{opacity:0;transform:translateY(34px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv,.htxt>*{opacity:1!important;transform:none!important}}
+</style>
+</head>
+<body>
+<div class="demo"><span data-i18n="demo">Demo website – fictional guest house created by Jinhai Group. Prices are indicative of the Harare market.</span> <a href="https://wa.me/263782252140?text=Hello%20Jinhai%20Group%2C%20I%20want%20a%20website%20like%20the%20guest%20house%20demo" target="_blank" rel="noopener" data-i18n="demoCta">Want a site like this?</a></div>
+
+<header id="hdr"><div class="wrap nav">
+ <a href="#top" class="logo"><span class="mk"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M3 12 12 4l9 8v8H3z" fill="#fbf7f1"/><rect x="10.5" y="14" width="3" height="6" fill="#c4622d"/></svg></span><span>Msasa Garden<small>Guest House · Harare</small></span></a>
+ <nav class="menu" id="menu"><a href="#about" data-i18n="nAbout">About</a><a href="#rooms" data-i18n="nRooms">Rooms</a><a href="#amen" data-i18n="nAmen">Amenities</a><a href="#exp" data-i18n="nExp">Experiences</a><a href="#gallery" data-i18n="nGal">Gallery</a><a href="#visit" data-i18n="nVisit">Contact</a></nav>
+ <div class="right"><div class="lang" role="group" aria-label="Language"><button data-l="en">EN</button><button data-l="fr">FR</button></div><a href="#book" class="btn btn-t hcta" data-i18n="hCta">Book now</a><button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span></button></div>
+</div></header>
+
+<main id="top">
+<section class="hero" style="padding:0">
+ <div class="slide on"><img src="https://images.unsplash.com/photo-1667987566780-3b31fa5485c8?auto=format&fit=crop&w=1800&q=70" alt="" fetchpriority="high"><div class="wrap htxt"><span class="tag" data-i18n="s1t">Mount Pleasant · Harare</span><h1 data-i18n-html="s1h">A quiet garden <em>in the heart of Harare</em></h1><p data-i18n="s1p">Calm rooms, a swimming pool under the msasa trees and a home-cooked breakfast every morning – 15 minutes from the city centre.</p><div class="hb"><a href="#book" class="btn btn-t" data-i18n="hCta">Book now</a><a href="#rooms" class="btn btn-o" data-i18n="s1b">See the rooms</a></div></div></div>
+ <div class="slide"><img src="https://images.unsplash.com/photo-1768179123387-b9bba0913bfa?auto=format&fit=crop&w=1800&q=70" alt=""><div class="wrap htxt"><span class="tag" data-i18n="s2t">Business &amp; family stays</span><h1 data-i18n-html="s2h">Feel at home, <em>even far from home</em></h1><p data-i18n="s2p">Fast Wi-Fi, solar backup power, borehole water and secure parking – everything you need for a stress-free stay.</p><div class="hb"><a href="#amen" class="btn btn-t" data-i18n="s2b">Our amenities</a><a href="#visit" class="btn btn-o" data-i18n="s2b2">Find us</a></div></div></div>
+ <div class="slide"><img src="https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=1800&q=70" alt=""><div class="wrap htxt"><span class="tag" data-i18n="s3t">Discover Zimbabwe</span><h1 data-i18n-html="s3h">Victoria Falls, safaris &amp; <em>more</em></h1><p data-i18n="s3p">We organise airport transfers, game drives and trips to Victoria Falls, Lake Kariba and the Eastern Highlands.</p><div class="hb"><a href="#exp" class="btn btn-t" data-i18n="s3b">Experiences</a><a href="#book" class="btn btn-o" data-i18n="hCta">Book now</a></div></div></div>
+ <div class="dots" id="dots"></div>
+</section>
+
+<div class="wrap">
+ <div class="qb rv" id="qb">
+  <div><label for="q1" data-i18n="fIn">Check-in</label><input type="date" id="q1"></div>
+  <div><label for="q2" data-i18n="fOut">Check-out</label><input type="date" id="q2"></div>
+  <div><label for="q3" data-i18n="fRoom">Room</label><select id="q3"></select></div>
+  <div><label for="q4" data-i18n="fGuests">Guests</label><select id="q4"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></div>
+  <a href="#book" class="btn btn-t" id="qgo" data-i18n="check">Check price</a>
+ </div>
+</div>
+
+<section id="about"><div class="wrap ab">
+ <div class="rv"><span class="k" data-i18n="aK">Welcome</span><h2 data-i18n="aH">A family-run home with 8 rooms</h2><p data-i18n="aP1">Msasa Garden is a peaceful guest house in a leafy street of Mount Pleasant. Our team of six looks after every guest personally – from your airport pick-up to your last breakfast.</p><p data-i18n="aP2">Whether you come for business, a family visit or to explore Zimbabwe, you will find clean rooms, reliable power and water, and real Zimbabwean hospitality.</p>
+ <div class="cnt"><div><b data-count="8">0</b><span data-i18n="c1">en-suite rooms</span></div><div><b data-count="2400" data-suf="+">0</b><span data-i18n="c2">guests welcomed</span></div><div><b data-count="9.2" data-dec="1">0</b><span data-i18n="c3">guest score</span></div></div>
+ <a href="#rooms" class="btn btn-t" data-i18n="s1b">See the rooms</a></div>
+ <div class="ph rv"><div class="a"><img src="https://images.unsplash.com/photo-1587047643567-24a019cdcb70?auto=format&fit=crop&w=900&q=70" alt="Garden pool" loading="lazy"></div><div class="b"><img src="https://images.unsplash.com/photo-1528699633788-424224dc89b5?auto=format&fit=crop&w=600&q=70" alt="Breakfast" loading="lazy"></div><div class="fl"><b data-i18n="fl1">Breakfast</b><span data-i18n="fl2">included every morning</span></div></div>
+</div></section>
+
+<section id="rooms"><div class="wrap">
+ <div class="sh rv"><span class="k" data-i18n="rK">Rooms</span><h2 data-i18n="rH">Choose your room</h2><p data-i18n="rP">All rooms have a private bathroom, Wi-Fi, a smart TV and breakfast included. Prices per night in US$, indicative of the Harare market (December 2026).</p></div>
+ <div class="rooms" id="roomlist"></div>
+</div></section>
+
+<section id="book"><div class="wrap">
+ <div class="sh rv"><span class="k" data-i18n="bK">Booking</span><h2 data-i18n="bH">Check your price and book</h2><p data-i18n="bP">The total updates as you choose. Send your request – we confirm availability on WhatsApp within 30 minutes.</p></div>
+ <div class="bk">
+  <form name="booking" method="POST" data-netlify="true" netlify-honeypot="bot-field" id="bform" class="rv">
+   <input type="hidden" name="form-name" value="booking"><p hidden><label>Don't fill: <input name="bot-field"></label></p>
+   <div><label for="f1" data-i18n="fIn">Check-in</label><input type="date" id="f1" name="checkin" required></div>
+   <div><label for="f2" data-i18n="fOut">Check-out</label><input type="date" id="f2" name="checkout" required></div>
+   <div><label for="f3" data-i18n="fRoom">Room</label><select id="f3" name="room"></select></div>
+   <div><label for="f4" data-i18n="fRooms">Number of rooms</label><select id="f4" name="rooms"><option>1</option><option>2</option><option>3</option><option>4</option></select></div>
+   <div class="full chk"><input type="checkbox" id="f5" name="airport"><label for="f5" style="margin:0" data-i18n="fAir">Airport pick-up (US$25)</label></div>
+   <div class="full chk"><input type="checkbox" id="f6" name="dinner"><label for="f6" style="margin:0" data-i18n="fDin">Home-cooked dinner (US$12 per room per night)</label></div>
+   <div><label for="f7" data-i18n="fName">Full name</label><input id="f7" name="name" required autocomplete="name"></div>
+   <div><label for="f8" data-i18n="fPhone">Phone / WhatsApp</label><input id="f8" name="phone" type="tel" required autocomplete="tel"></div>
+   <div class="full"><label for="f9" data-i18n="fMsg">Message</label><textarea id="f9" name="message" data-i18n-ph="fMsgPh" placeholder="Arrival time, flight number, special requests…"></textarea></div>
+   <div class="full" style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn btn-t" type="submit" data-i18n="fSend">Send booking request</button><a class="btn btn-w" id="bwa" target="_blank" rel="noopener" data-i18n="fWa">Book on WhatsApp</a></div>
+   <div class="full ok" id="ok" data-i18n="fOk">Thank you! This is a demo, so no real booking was made – on a live site the guest house would confirm on WhatsApp.</div>
+  </form>
+  <aside class="sum rv" id="sum" aria-live="polite"></aside>
+ </div>
+</div></section>
+
+<section id="amen"><div class="wrap">
+ <div class="sh rv"><span class="k" data-i18n="amK">Amenities</span><h2 data-i18n="amH">Everything for a worry-free stay</h2><p data-i18n="amP">The practical details that matter in Harare.</p></div>
+ <div class="ams" id="ams"></div>
+</div></section>
+
+<section id="exp"><div class="wrap">
+ <div class="sh rv"><span class="k" data-i18n="exK">Experiences</span><h2 data-i18n="exH">Explore Zimbabwe from Msasa Garden</h2><p data-i18n="exP">Ask at reception or on WhatsApp – we book trusted local guides.</p></div>
+ <div class="exs" id="exs"></div>
+</div></section>
+
+<section id="gallery" style="padding-top:0"><div class="wrap">
+ <div class="sh rv"><span class="k" data-i18n="gK">Gallery</span><h2 data-i18n="gH">Take a look around</h2></div>
+ <div class="gal" id="gal"></div>
+</div></section>
+
+<section id="reviews"><div class="wrap">
+ <div class="sh rv"><span class="k" data-i18n="rvK">Guests</span><h2 data-i18n="rvH">What our guests say</h2></div>
+ <div class="revs">
+  <div class="rc rv"><span class="sample" data-i18n="smp">Sample review</span><div class="stars">★★★★★</div><p data-i18n="r1">“Spotless room, the pool is beautiful and the power never went off thanks to the solar. Perfect for my business trip.”</p><div class="who"><i>D</i><div>David O.<small>Lusaka, Zambia</small></div></div></div>
+  <div class="rc rv"><span class="sample" data-i18n="smp">Sample review</span><div class="stars">★★★★★</div><p data-i18n="r2">“We stayed in the family room with our two kids. The staff organised our trip to Victoria Falls – everything was smooth.”</p><div class="who"><i>C</i><div>Claire &amp; Marc<small>Lyon, France</small></div></div></div>
+  <div class="rc rv"><span class="sample" data-i18n="smp">Sample review</span><div class="stars">★★★★☆</div><p data-i18n="r3">“Lovely breakfast and a quiet garden. The airport pick-up was waiting for us at midnight. Will come back.”</p><div class="who"><i>R</i><div>Rudo M.<small>Johannesburg</small></div></div></div>
+ </div>
+</div></section>
+
+<section id="visit"><div class="wrap">
+ <div class="sh rv"><span class="k" data-i18n="vK">Contact</span><h2 data-i18n="vH">Find us &amp; frequently asked questions</h2><p data-i18n="vP">Sample address for this demo: Mount Pleasant, Harare.</p></div>
+ <div class="loc"><div class="map rv"><iframe title="Map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Mount%20Pleasant%20Harare&output=embed"></iframe></div><div class="faq rv" id="faq"></div></div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+ <div class="fg"><div><a class="logo" href="#top" style="margin-bottom:12px"><span class="mk"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M3 12 12 4l9 8v8H3z" fill="#fbf7f1"/><rect x="10.5" y="14" width="3" height="6" fill="#c4622d"/></svg></span><span>Msasa Garden<small>Guest House · Harare</small></span></a><p data-i18n="fAb">Fictional guest house created as a demo by Jinhai Group.</p></div>
+ <div><h4 data-i18n="fC">Contact</h4><ul><li>WhatsApp +263 77 000 0000 <small>(sample)</small></li><li><span data-i18n="call">Phone</span> +263 242 000 000 <small>(sample)</small></li><li>stay@example.com</li></ul></div>
+ <div><h4 data-i18n="fL">Links</h4><ul><li><a href="#rooms" data-i18n="nRooms">Rooms</a></li><li><a href="#book" data-i18n="hCta">Book now</a></li><li><a href="#exp" data-i18n="nExp">Experiences</a></li></ul></div></div>
+ <div class="fb"><span>© 2026 Msasa Garden – <span data-i18n="fDemo">demo, fictional business</span></span><span>Photos: <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a> · <span data-i18n-html="fBy">Website by <a href="https://jinhaigrp.com" target="_blank" rel="noopener">Jinhai Group</a></span></span></div>
+</div></footer>
+<a class="wa" href="https://wa.me/263770000000" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.7 15l-1.3 5 5.1-1.3A10 10 0 1 0 12 2zm5.3 13.7c-.2.6-1.3 1.2-1.8 1.2s-1 .3-3.4-.7a11 11 0 0 1-4.3-3.9c-.3-.5-1-1.5-1-2.8s.7-2 1-2.3c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1 2.2 1.4 2.5 1.5.3.2.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.1.1.7-.1 1.3z"/></svg></a>
+
+<script>
+{
+const WA='263770000000';
+const U=(id,w)=>'https://images.unsplash.com/photo-'+id+'?auto=format&fit=crop&w='+w+'&q=70';
+const wa=t=>'https://wa.me/'+WA+'?text='+encodeURIComponent(t);
+const R=[
+ {id:'std',img:'1611892440504-42a792e24d32',p:55,max:2,n:{en:'Garden Double',fr:'Double Jardin'},m:{en:'Queen bed · 18 m² · garden view',fr:'Lit queen · 18 m² · vue jardin'},a:{en:['Wi-Fi','Smart TV','Desk'],fr:['Wi-Fi','TV connectée','Bureau']}},
+ {id:'twin',img:'1779870458288-95fd59cd2c5b',p:60,max:2,n:{en:'Twin Room',fr:'Chambre lits jumeaux'},m:{en:'2 single beds · 20 m²',fr:'2 lits simples · 20 m²'},a:{en:['Wi-Fi','Fridge','Desk'],fr:['Wi-Fi','Frigo','Bureau']}},
+ {id:'fam',img:'1595576508898-0ad5c879a061',p:85,max:4,pop:1,n:{en:'Family Room',fr:'Chambre familiale'},m:{en:'Queen + 2 singles · 30 m²',fr:'Lit queen + 2 simples · 30 m²'},a:{en:['Wi-Fi','Kitchenette','Pool side'],fr:['Wi-Fi','Kitchenette','Côté piscine']}},
+ {id:'suite',img:'1658218729615-167c32d70537',p:95,max:2,n:{en:'Executive Suite',fr:'Suite exécutive'},m:{en:'King bed · lounge · 35 m²',fr:'Lit king · salon · 35 m²'},a:{en:['Wi-Fi','Bathtub','Workspace'],fr:['Wi-Fi','Baignoire','Espace travail']}}
+];
+const AM={en:[['Solar backup','No load-shedding: lights, Wi-Fi and fridges stay on.'],['Borehole water','Hot showers 24/7, even during city water cuts.'],['Fast Wi-Fi','Fibre internet in every room and the garden.'],['Secure parking','Gated, guarded parking with CCTV.'],['Garden pool','Swim and relax under the msasa trees.'],['Airport transfers','Pick-up at R.G. Mugabe Airport, day or night.'],['Laundry service','Same-day washing and ironing.'],['Easy payment','US$ cash, EcoCash, Visa/Mastercard.']],fr:[['Solaire de secours','Pas de délestage : lumière, Wi-Fi et frigos restent allumés.'],['Eau de forage','Douches chaudes 24h/24, même pendant les coupures d’eau.'],['Wi-Fi rapide','Internet fibre dans chaque chambre et au jardin.'],['Parking sécurisé','Parking fermé, gardé, avec vidéosurveillance.'],['Piscine au jardin','Nagez et détendez-vous sous les msasas.'],['Navettes aéroport','Accueil à l’aéroport R.G. Mugabe, de jour comme de nuit.'],['Blanchisserie','Lavage et repassage le jour même.'],['Paiement facile','US$ en espèces, EcoCash, Visa/Mastercard.']]};
+const AMI=['<path d="M12 3v3M5 6l2 2M19 6l-2 2M4 13h3M17 13h3"/><circle cx="12" cy="13" r="4"/><path d="M8 21h8"/>','<path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/>','<path d="M2 9a15 15 0 0 1 20 0M5 13a10 10 0 0 1 14 0M8.5 16.5a5 5 0 0 1 7 0"/><circle cx="12" cy="20" r="1"/>','<path d="M5 17h14M6 17V9l2-4h8l2 4v8"/><circle cx="8" cy="17" r="2"/><circle cx="16" cy="17" r="2"/>','<path d="M2 18c2 1 4 1 6 0s4-1 6 0 4 1 6 0M2 14c2 1 4 1 6 0s4-1 6 0 4 1 6 0M8 12V5a2 2 0 0 1 4 0"/>','<path d="M2 16l20-6-3-2-5 2-5-5-2 1 3 6-5 2-2-1z"/>','<path d="M4 5h16v14H4z"/><circle cx="12" cy="13" r="4"/><path d="M7 8h1"/>','<rect x="2" y="6" width="20" height="13" rx="2"/><path d="M2 10h20"/>'];
+const EX={en:[['1678714001094-ba90abd57fec','Victoria Falls','2-day trip with flights and lodge · from <b>US$420</b>'],['1578326626553-39f72c545b07','Safari & game drive','Day trip to a private game park · from <b>US$85</b>'],['1599685315640-9ceab2f58148','Harare city & gardens','Half-day tour: Balancing Rocks, markets, galleries · <b>US$35</b>']],fr:[['1678714001094-ba90abd57fec','Chutes Victoria','Séjour de 2 jours avec vols et lodge · dès <b>420 US$</b>'],['1578326626553-39f72c545b07','Safari et game drive','Journée dans une réserve privée · dès <b>85 US$</b>'],['1599685315640-9ceab2f58148','Harare, ville et jardins','Demi-journée : Balancing Rocks, marchés, galeries · <b>35 US$</b>']]};
+const GAL=[['1779216175784-a67b6da108bb','w'],['1576698483491-8c43f0862543','t'],['1504754524776-8f4f37790ca0',''],['1607712617949-8c993d290809',''],['1771313554126-19ef4c0fbe18','w'],['1585821570322-3172bfadb645','w']];
+const FAQ={en:[['What time is check-in and check-out?','Check-in from 14:00, check-out until 10:00. Early arrival or late departure on request, depending on availability.'],['Is breakfast included?','Yes, a full breakfast (eggs, sausages, fruit, bread, tea and Zimbabwean coffee) is included in every room price.'],['Do you have power and water during cuts?','Yes. Our solar system and borehole keep lights, Wi-Fi, fridges and hot water running.'],['How do I pay?','A 30% deposit by EcoCash or bank transfer confirms your booking; the balance is paid on arrival in US$ cash, EcoCash or card.'],['Can you pick us up at the airport?','Yes, for US$25 per trip (up to 4 people). Send us your flight number when you book.']],fr:[['Quelles sont les heures d’arrivée et de départ ?','Arrivée à partir de 14h, départ jusqu’à 10h. Arrivée anticipée ou départ tardif sur demande, selon disponibilité.'],['Le petit-déjeuner est-il inclus ?','Oui, un petit-déjeuner complet (œufs, saucisses, fruits, pain, thé et café du Zimbabwe) est inclus dans chaque tarif.'],['Avez-vous du courant et de l’eau pendant les coupures ?','Oui. Notre installation solaire et notre forage gardent lumière, Wi-Fi, frigos et eau chaude.'],['Comment payer ?','Un acompte de 30 % par EcoCash ou virement confirme la réservation ; le solde se paie à l’arrivée en US$, EcoCash ou carte.'],['Pouvez-vous venir nous chercher à l’aéroport ?','Oui, pour 25 US$ le trajet (jusqu’à 4 personnes). Envoyez-nous votre numéro de vol à la réservation.']]};
+const T={en:{demo:'Demo website – fictional guest house created by Jinhai Group. Prices are indicative of the Harare market.',demoCta:'Want a site like this?',nAbout:'About',nRooms:'Rooms',nAmen:'Amenities',nExp:'Experiences',nGal:'Gallery',nVisit:'Contact',hCta:'Book now',
+s1t:'Mount Pleasant · Harare',s1h:'A quiet garden <em>in the heart of Harare</em>',s1p:'Calm rooms, a swimming pool under the msasa trees and a home-cooked breakfast every morning – 15 minutes from the city centre.',s1b:'See the rooms',
+s2t:'Business & family stays',s2h:'Feel at home, <em>even far from home</em>',s2p:'Fast Wi-Fi, solar backup power, borehole water and secure parking – everything you need for a stress-free stay.',s2b:'Our amenities',s2b2:'Find us',
+s3t:'Discover Zimbabwe',s3h:'Victoria Falls, safaris &amp; <em>more</em>',s3p:'We organise airport transfers, game drives and trips to Victoria Falls, Lake Kariba and the Eastern Highlands.',s3b:'Experiences',
+fIn:'Check-in',fOut:'Check-out',fRoom:'Room',fGuests:'Guests',check:'Check price',
+aK:'Welcome',aH:'A family-run home with 8 rooms',aP1:'Msasa Garden is a peaceful guest house in a leafy street of Mount Pleasant. Our team of six looks after every guest personally – from your airport pick-up to your last breakfast.',aP2:'Whether you come for business, a family visit or to explore Zimbabwe, you will find clean rooms, reliable power and water, and real Zimbabwean hospitality.',c1:'en-suite rooms',c2:'guests welcomed',c3:'guest score',fl1:'Breakfast',fl2:'included every morning',
+rK:'Rooms',rH:'Choose your room',rP:'All rooms have a private bathroom, Wi-Fi, a smart TV and breakfast included. Prices per night in US$, indicative of the Harare market (December 2026).',night:'/ night',upto:'up to',ppl:'guests',pop:'Most booked',choose:'Choose this room',
+bK:'Booking',bH:'Check your price and book',bP:'The total updates as you choose. Send your request – we confirm availability on WhatsApp within 30 minutes.',fRooms:'Number of rooms',fAir:'Airport pick-up (US$25)',fDin:'Home-cooked dinner (US$12 per room per night)',fName:'Full name',fPhone:'Phone / WhatsApp',fMsg:'Message',fMsgPh:'Arrival time, flight number, special requests…',fSend:'Send booking request',fWa:'Book on WhatsApp',fOk:'Thank you! This is a demo, so no real booking was made – on a live site the guest house would confirm on WhatsApp.',
+sumH:'Your stay',nights:'nights',night1:'night',roomL:'Room',airL:'Airport pick-up',dinL:'Dinners',total:'Total',dep:'Deposit to confirm (30%)',inc:'Breakfast and Wi-Fi included. Indicative prices for this demo.',pick:'Choose your dates',waBook:'Hello Msasa Garden, I would like to book',
+amK:'Amenities',amH:'Everything for a worry-free stay',amP:'The practical details that matter in Harare.',exK:'Experiences',exH:'Explore Zimbabwe from Msasa Garden',exP:'Ask at reception or on WhatsApp – we book trusted local guides.',
+gK:'Gallery',gH:'Take a look around',g:['Lounge & garden view','Bathrooms','Breakfast','Guest lounge','Garden veranda','Self-catering kitchen'],
+rvK:'Guests',rvH:'What our guests say',smp:'Sample review',r1:'“Spotless room, the pool is beautiful and the power never went off thanks to the solar. Perfect for my business trip.”',r2:'“We stayed in the family room with our two kids. The staff organised our trip to Victoria Falls – everything was smooth.”',r3:'“Lovely breakfast and a quiet garden. The airport pick-up was waiting for us at midnight. Will come back.”',
+vK:'Contact',vH:'Find us & frequently asked questions',vP:'Sample address for this demo: Mount Pleasant, Harare.',fAb:'Fictional guest house created as a demo by Jinhai Group.',fC:'Contact',call:'Phone',fL:'Links',fDemo:'demo, fictional business',fBy:'Website by <a href="https://jinhaigrp.com" target="_blank" rel="noopener">Jinhai Group</a>'},
+fr:{demo:'Site de démonstration – guest house fictive créée par Jinhai Group. Prix indicatifs du marché de Harare.',demoCta:'Vous voulez un site comme celui-ci ?',nAbout:'À propos',nRooms:'Chambres',nAmen:'Services',nExp:'Excursions',nGal:'Galerie',nVisit:'Contact',hCta:'Réserver',
+s1t:'Mount Pleasant · Harare',s1h:'Un jardin paisible <em>au cœur de Harare</em>',s1p:'Des chambres calmes, une piscine sous les msasas et un petit-déjeuner maison chaque matin – à 15 minutes du centre-ville.',s1b:'Voir les chambres',
+s2t:'Séjours d’affaires et en famille',s2h:'Comme à la maison, <em>même loin de chez vous</em>',s2p:'Wi-Fi rapide, solaire de secours, eau de forage et parking sécurisé – tout pour un séjour sans souci.',s2b:'Nos services',s2b2:'Nous trouver',
+s3t:'Découvrez le Zimbabwe',s3h:'Chutes Victoria, safaris <em>et plus</em>',s3p:'Nous organisons les navettes aéroport, les safaris et les excursions aux chutes Victoria, au lac Kariba et dans les Eastern Highlands.',s3b:'Excursions',
+fIn:'Arrivée',fOut:'Départ',fRoom:'Chambre',fGuests:'Personnes',check:'Voir le prix',
+aK:'Bienvenue',aH:'Une maison familiale de 8 chambres',aP1:'Msasa Garden est une guest house paisible dans une rue arborée de Mount Pleasant. Notre équipe de six personnes s’occupe de chaque client – de l’accueil à l’aéroport au dernier petit-déjeuner.',aP2:'Que vous veniez pour affaires, en famille ou pour découvrir le Zimbabwe, vous trouverez des chambres propres, du courant et de l’eau fiables, et la vraie hospitalité zimbabwéenne.',c1:'chambres avec salle de bain',c2:'clients accueillis',c3:'note des clients',fl1:'Petit-déjeuner',fl2:'inclus chaque matin',
+rK:'Chambres',rH:'Choisissez votre chambre',rP:'Toutes les chambres ont une salle de bain privée, le Wi-Fi, une TV connectée et le petit-déjeuner inclus. Prix par nuit en US$, indicatifs du marché de Harare (décembre 2026).',night:'/ nuit',upto:'jusqu’à',ppl:'personnes',pop:'La plus réservée',choose:'Choisir cette chambre',
+bK:'Réservation',bH:'Calculez votre prix et réservez',bP:'Le total se met à jour selon vos choix. Envoyez votre demande – nous confirmons la disponibilité sur WhatsApp en 30 minutes.',fRooms:'Nombre de chambres',fAir:'Navette aéroport (25 US$)',fDin:'Dîner maison (12 US$ par chambre et par nuit)',fName:'Nom complet',fPhone:'Téléphone / WhatsApp',fMsg:'Message',fMsgPh:'Heure d’arrivée, numéro de vol, demandes particulières…',fSend:'Envoyer la demande',fWa:'Réserver sur WhatsApp',fOk:'Merci ! Ceci est une démo : aucune réservation réelle n’a été faite. Sur un vrai site, la guest house confirmerait sur WhatsApp.',
+sumH:'Votre séjour',nights:'nuits',night1:'nuit',roomL:'Chambre',airL:'Navette aéroport',dinL:'Dîners',total:'Total',dep:'Acompte pour confirmer (30 %)',inc:'Petit-déjeuner et Wi-Fi inclus. Prix indicatifs pour cette démo.',pick:'Choisissez vos dates',waBook:'Bonjour Msasa Garden, je voudrais réserver',
+amK:'Services',amH:'Tout pour un séjour sans souci',amP:'Les détails pratiques qui comptent à Harare.',exK:'Excursions',exH:'Découvrez le Zimbabwe depuis Msasa Garden',exP:'Demandez à la réception ou sur WhatsApp – nous réservons des guides locaux de confiance.',
+gK:'Galerie',gH:'Faites le tour',g:['Salon et vue jardin','Salles de bain','Petit-déjeuner','Salon des hôtes','Véranda du jardin','Cuisine en libre-service'],
+rvK:'Clients',rvH:'Ce que disent nos clients',smp:'Exemple d’avis',r1:'« Chambre impeccable, la piscine est magnifique et le courant n’a jamais coupé grâce au solaire. Parfait pour mon voyage d’affaires. »',r2:'« Nous étions dans la chambre familiale avec nos deux enfants. L’équipe a organisé notre voyage aux chutes Victoria – tout s’est très bien passé. »',r3:'« Délicieux petit-déjeuner et jardin calme. La navette nous attendait à minuit à l’aéroport. Nous reviendrons. »',
+vK:'Contact',vH:'Adresse et questions fréquentes',vP:'Adresse d’exemple pour cette démo : Mount Pleasant, Harare.',fAb:'Guest house fictive créée comme démo par Jinhai Group.',fC:'Contact',call:'Téléphone',fL:'Liens',fDemo:'démo, entreprise fictive',fBy:'Site réalisé par <a href="https://jinhaigrp.com" target="_blank" rel="noopener">Jinhai Group</a>'}};
+let L='en';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const money=v=>L==='fr'?v.toLocaleString('fr-FR')+' $':'$'+v.toLocaleString('en-US');
+const pad=n=>String(n).padStart(2,'0'),iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const add=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+function rooms(){$('#roomlist').innerHTML=R.map(r=>`<article class="room rv in ${r.pop?'pop':''}"><div class="rimg">${r.pop?`<span class="lbl">${T[L].pop}</span>`:''}<img src="${U(r.img,700)}" alt="${r.n[L]}" loading="lazy" width="700" height="525"></div><div class="rb"><h3>${r.n[L]}</h3><p class="meta">${r.m[L]} · ${T[L].upto} ${r.max} ${T[L].ppl}</p><div class="am">${r.a[L].map(x=>`<span>${x}</span>`).join('')}</div><div class="pr"><b>${money(r.p)}</b><span>${T[L].night}</span></div><a href="#book" class="btn btn-t" data-room="${r.id}">${T[L].choose}</a></div></article>`).join('');
+ $$('[data-room]').forEach(b=>b.onclick=()=>{$('#f3').value=b.dataset.room;calc()});
+ const opts=R.map(r=>`<option value="${r.id}">${r.n[L]} – ${money(r.p)}</option>`).join('');['#q3','#f3'].forEach(s=>{const v=$(s).value;$(s).innerHTML=opts;$(s).value=v||'std'})}
+function calc(){const f=$('#bform'),r=R.find(x=>x.id===f.room.value)||R[0],a=new Date(f.checkin.value),b=new Date(f.checkout.value);
+ let n=Math.round((b-a)/864e5);const ok=f.checkin.value&&f.checkout.value&&n>0;n=ok?n:0;const q=+f.rooms.value;
+ const room=r.p*n*q,air=f.airport.checked?25:0,din=f.dinner.checked?12*n*q:0,tot=room+air+din;
+ $('#sum').innerHTML=`<h3>${T[L].sumH}</h3>${ok?`<div class="line"><span>${q} × ${r.n[L]}</span><span>${n} ${n>1?T[L].nights:T[L].night1}</span></div><div class="line"><span>${T[L].roomL}</span><span>${money(room)}</span></div>${air?`<div class="line"><span>${T[L].airL}</span><span>${money(air)}</span></div>`:''}${din?`<div class="line"><span>${T[L].dinL}</span><span>${money(din)}</span></div>`:''}<div class="tot"><span>${T[L].total}</span><b>${money(tot)}</b></div><div class="line" style="border:0"><span>${T[L].dep}</span><span>${money(Math.round(tot*.3))}</span></div>`:`<p>${T[L].pick}</p>`}<a class="btn btn-w" style="width:100%;margin-top:14px" target="_blank" rel="noopener" href="${wa(`${T[L].waBook}: ${q} × ${r.n[L]}, ${f.checkin.value||'—'} → ${f.checkout.value||'—'}${ok?` (${n} ${T[L].nights}, ${money(tot)})`:''}${air?', '+T[L].airL:''}${din?', '+T[L].dinL:''}. ${f.name.value}`)}">${T[L].fWa}</a><small>${T[L].inc}</small>`;
+ $('#bwa').href=$('#sum a').href}
+function amen(){$('#ams').innerHTML=AM[L].map((a,i)=>`<div class="amc rv in"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffc89e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${AMI[i]}</svg></div><h3>${a[0]}</h3><p>${a[1]}</p></div>`).join('')}
+function exps(){$('#exs').innerHTML=EX[L].map(e=>`<a class="ex rv in" href="${wa((L==='fr'?'Bonjour Msasa Garden, je suis intéressé(e) par : ':'Hello Msasa Garden, I am interested in: ')+e[1])}" target="_blank" rel="noopener"><img src="${U(e[0],800)}" alt="${e[1]}" loading="lazy"><div><h3>${e[1]}</h3><p>${e[2]}</p></div></a>`).join('')}
+function gal(){$('#gal').innerHTML=GAL.map((g,i)=>`<div class="gi ${g[1]}"><img src="${U(g[0],g[1]==='w'?900:500)}" alt="${T[L].g[i]}" loading="lazy"><span>${T[L].g[i]}</span></div>`).join('')}
+function faq(){$('#faq').innerHTML=FAQ[L].map((f,i)=>`<details ${i===0?'open':''}><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('')}
+function setLang(l){L=l;document.documentElement.lang=l;try{localStorage.setItem('msasa-lang',l)}catch(e){}
+ $$('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===l));
+ $$('[data-i18n]').forEach(e=>{const v=T[l][e.dataset.i18n];if(typeof v==='string')e.textContent=v});
+ $$('[data-i18n-html]').forEach(e=>e.innerHTML=T[l][e.dataset.i18nHtml]);
+ $$('[data-i18n-ph]').forEach(e=>e.placeholder=T[l][e.dataset.i18nPh]);
+ rooms();amen();exps();gal();faq();calc()}
+/* default dates: tomorrow → +3 */
+const t0=add(new Date(),1),t1=add(new Date(),4),min=iso(add(new Date(),0));
+['#q1','#f1'].forEach(s=>{$(s).value=iso(t0);$(s).min=min});['#q2','#f2'].forEach(s=>{$(s).value=iso(t1);$(s).min=iso(t0)});
+let pref='en';try{pref=localStorage.getItem('msasa-lang')||((navigator.language||'').startsWith('fr')?'fr':'en')}catch(e){pref=(navigator.language||'').startsWith('fr')?'fr':'en'}
+$$('.lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
+setLang(pref);
+['input','change'].forEach(ev=>$('#bform').addEventListener(ev,e=>{if(e.target.id==='f1'){$('#f2').min=iso(add(new Date(e.target.value),1));if($('#f2').value<=e.target.value)$('#f2').value=iso(add(new Date(e.target.value),1))}calc()}));
+$('#qgo').onclick=()=>{$('#f1').value=$('#q1').value;$('#f2').value=$('#q2').value;$('#f3').value=$('#q3').value;const g=+$('#q4').value,r=R.find(x=>x.id===$('#q3').value);$('#f4').value=Math.max(1,Math.ceil(g/(r?r.max:2)));calc()};
+const h=$('#hdr');addEventListener('scroll',()=>h.classList.toggle('shrink',scrollY>30),{passive:true});
+const bg=$('#burger'),mn=$('#menu');bg.onclick=()=>{const o=mn.classList.toggle('open');bg.setAttribute('aria-expanded',o)};$$('#menu a').forEach(a=>a.onclick=()=>{mn.classList.remove('open');bg.setAttribute('aria-expanded',false)});
+const sl=$$('.slide');let si=0,timer;$('#dots').innerHTML=sl.map((_,i)=>`<button aria-label="Slide ${i+1}"></button>`).join('');const dts=$$('#dots button');
+function go(n){sl[si].classList.remove('on');dts[si].classList.remove('on');si=(n+sl.length)%sl.length;sl[si].classList.add('on');void dts[si].offsetWidth;dts[si].classList.add('on');clearInterval(timer);timer=setInterval(()=>go(si+1),6000)}
+dts.forEach((d,i)=>d.onclick=()=>go(i));let tx=0;const hero=$('.hero');hero.addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});hero.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>40)go(si+(dx<0?1:-1))});go(0);
+function count(el){const to=+el.dataset.count,dec=+(el.dataset.dec||0),suf=el.dataset.suf||'',s=performance.now();(function f(t){const p=Math.min((t-s)/1400,1);el.textContent=(to*(1-Math.pow(1-p,3))).toFixed(dec).replace(/\B(?=(\d{3})+(?!\d))/g,',')+suf;if(p<1)requestAnimationFrame(f)})(s)}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const s=[...e.target.parentNode.children].filter(c=>c.classList.contains('rv'));e.target.style.transitionDelay=(s.indexOf(e.target)%4*90)+'ms';e.target.classList.add('in');e.target.querySelectorAll('[data-count]').forEach(count);io.unobserve(e.target)}}),{threshold:.12});
+$$('.rv:not(.in)').forEach(e=>io.observe(e));
+$('#bform').addEventListener('submit',e=>{e.preventDefault();const f=e.target;fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()}).catch(()=>{}).finally(()=>{$('#ok').classList.add('show')})});
+}
+</script>
+</body>
+</html>
