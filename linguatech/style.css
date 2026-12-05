@@ -386,3 +386,4 @@ footer .logo small{color:#AFBADB}
 .phero .tag{color:#FFB800}
 @keyframes phz{to{transform:scale(1)}}
 @media(prefers-reduced-motion:reduce){.slide .bgz,.phero .deco{transform:none;animation:none}}
+.phero .deco,.phero.lg .deco,.phero.it .deco,.phero.sv .deco{inset:0!important;width:auto!important;height:auto!important;border-radius:0!important}
